@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Une seule main s'agite dans le vide, mais aucun son ne sort">
+<title>Une seule main s'agite dans le vide, mais aucun son ne sort</title>
+<rect width="400" height="300" rx="18" fill="#f5e9d3"/>
+<path d="M0 250 Q100 238 200 248 T400 246 V300 H0 Z" fill="#ecd5a6"/>
+
+<g transform="translate(150 170) rotate(-10) scale(1.15)">
+<rect x="-26" y="-10" width="52" height="56" rx="20" fill="#d8a274" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-26" y="-58" width="13" height="56" rx="6.5" fill="#d8a274" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-12" y="-68" width="13" height="64" rx="6.5" fill="#d8a274" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="2" y="-64" width="13" height="60" rx="6.5" fill="#d8a274" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="-52" width="12" height="50" rx="6" fill="#d8a274" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-46" y="-2" width="30" height="13" rx="6.5" transform="rotate(-35 -30 4)" fill="#d8a274" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-18" y="44" width="36" height="22" fill="#2d4f8a" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<path d="M70 120 q-12 20 0 40 M58 110 q-20 30 0 60 M220 105 q12 20 0 40 M232 95 q20 30 0 60" fill="none" stroke="#2b2420" stroke-width="2.5" stroke-dasharray="4 6"/>
+<g transform="translate(305 105)">
+ <path d="M-46 -40 h92 v56 h-50 l-16 16 v-16 h-26 Z" fill="#fffaf0" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="-18" cy="-12" r="5" fill="#2b2420"/><circle cx="0" cy="-12" r="5" fill="#2b2420"/><circle cx="18" cy="-12" r="5" fill="#2b2420"/>
+</g>
+<g transform="translate(320 205)"><path d="M-22 -10 h12 l16 -14 v48 l-16 -14 h-12 Z" fill="#9aa5b1" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 -8 l16 16 M30 -8 l-16 16" stroke="#c0603a" stroke-width="4" stroke-linecap="round"/></g>
+
+</svg>

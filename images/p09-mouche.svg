@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Une bouche bien fermée, et les mouches rebondissent dessus">
+<title>Une bouche bien fermée, et les mouches rebondissent dessus</title>
+<rect width="400" height="300" rx="18" fill="#f5e9d3"/>
+<path d="M0 250 Q100 238 200 248 T400 246 V300 H0 Z" fill="#ecd5a6"/>
+
+<circle cx="170" cy="150" r="82" fill="#d8a274" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M92 120 Q100 58 170 62 Q240 58 248 120 Q220 90 170 92 Q120 90 92 120 Z" fill="#2b2420"/>
+<path d="M130 135 q10 -8 20 0 M190 135 q10 -8 20 0" fill="none" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="125" cy="168" r="9" fill="#e9967a" opacity=".6"/><circle cx="215" cy="168" r="9" fill="#e9967a" opacity=".6"/>
+<path d="M140 188 Q170 196 200 188" fill="none" stroke="#2b2420" stroke-width="5" stroke-linecap="round"/>
+<path d="M146 184 v8 M156 186 v8 M166 187 v8 M176 187 v8 M186 186 v8 M196 184 v8" stroke="#9aa5b1" stroke-width="2.5"/>
+<g transform="translate(300 80) rotate(-20)">
+<ellipse cx="-4" cy="-7" rx="6" ry="4" fill="#cfe3f0" stroke="#2b2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="4" cy="-7" rx="6" ry="4" fill="#cfe3f0" stroke="#2b2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="0" cy="0" rx="8" ry="5.5" fill="#2b2420"/><circle cx="7" cy="-1" r="3" fill="#7a2a2a"/></g><g transform="translate(330 175) rotate(10)">
+<ellipse cx="-4" cy="-7" rx="6" ry="4" fill="#cfe3f0" stroke="#2b2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="4" cy="-7" rx="6" ry="4" fill="#cfe3f0" stroke="#2b2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="0" cy="0" rx="8" ry="5.5" fill="#2b2420"/><circle cx="7" cy="-1" r="3" fill="#7a2a2a"/></g><g transform="translate(285 245) rotate(30)">
+<ellipse cx="-4" cy="-7" rx="6" ry="4" fill="#cfe3f0" stroke="#2b2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="4" cy="-7" rx="6" ry="4" fill="#cfe3f0" stroke="#2b2420" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="0" cy="0" rx="8" ry="5.5" fill="#2b2420"/><circle cx="7" cy="-1" r="3" fill="#7a2a2a"/></g>
+<path d="M292 86 Q240 120 210 182 M320 178 Q260 180 206 190 M278 238 Q240 220 205 196" fill="none" stroke="#2b2420" stroke-width="2" stroke-dasharray="3 6"/>
+<path d="M214 174 l8 -6 M216 186 l10 0 M214 198 l8 6" stroke="#c0603a" stroke-width="3" stroke-linecap="round"/>
+
+</svg>

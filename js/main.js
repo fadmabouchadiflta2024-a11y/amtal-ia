@@ -1,0 +1,353 @@
+/* =========================================================
+   LOGIQUE DU PORTAIL
+   1. Langue FR/EN   2. Jeu « Devinez le proverbe »
+   3. Cartes des proverbes   4. Tableau des résultats
+   5. Audio / vidéo   6. Diaporama   7. Journal des prompts
+   Les données viennent de js/data.js (PROVERBES, OUTILS, RESULTATS).
+   ========================================================= */
+
+/* Petit outil : écrire un texte dans les deux langues */
+function t(fr, en) {
+  return `<span class="t-fr">${fr}</span><span class="t-en">${en}</span>`;
+}
+function $(sel) { return document.querySelector(sel); }
+
+/* Mémoire du navigateur, protégée (elle peut être indisponible) */
+const store = {
+  get(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* rien */ } }
+};
+
+/* ---------- 1. Langue ---------- */
+function setLang(lang) {
+  document.documentElement.dataset.lang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setLang === lang));
+  store.set("amtal-lang", lang);
+}
+document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+setLang(store.get("amtal-lang", "fr"));
+
+/* ---------- 2. Jeu ---------- */
+const game = { order: [], i: 0, score: 0 };
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function startGame() {
+  game.order = shuffle(PROVERBES);
+  game.i = 0; game.score = 0;
+  showRound();
+}
+
+function showRound() {
+  const box = $("#game");
+  if (game.i >= game.order.length) return showFinal();
+  const p = game.order[game.i];
+  // 3 mauvaises réponses au hasard + la bonne
+  const wrong = shuffle(PROVERBES.filter(x => x.id !== p.id)).slice(0, 3);
+  const options = shuffle([p, ...wrong]);
+
+  box.innerHTML = `
+    <div class="game-stage">
+      <div class="game-top">
+        <span>${t("Image", "Picture")} ${game.i + 1} / ${game.order.length}</span>
+        <span class="score-pill">${t("Score", "Score")} : ${game.score}</span>
+      </div>
+      <img src="${p.image}" alt="Illustration littérale à deviner / Literal picture to guess">
+    </div>
+    <div>
+      <p style="margin-top:0"><b>${t("Quel proverbe cette image prend-elle au pied de la lettre ?", "Which proverb does this picture take literally?")}</b></p>
+      <div class="options">
+        ${options.map(o => `
+          <button class="opt" data-id="${o.id}">
+            <span class="ar" lang="ar">${o.darija}</span>
+            <small>${o.translit}</small>
+          </button>`).join("")}
+      </div>
+      <div id="reveal"></div>
+    </div>`;
+
+  box.querySelectorAll(".opt").forEach(btn => btn.addEventListener("click", () => answer(btn, p)));
+}
+
+function answer(btn, p) {
+  const ok = Number(btn.dataset.id) === p.id;
+  if (ok) game.score++;
+  document.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true;
+    if (Number(b.dataset.id) === p.id) b.classList.add("good");
+  });
+  if (!ok) btn.classList.add("bad");
+
+  const last = game.i === game.order.length - 1;
+  $("#reveal").innerHTML = `
+    <div class="reveal">
+      <p class="verdict">${ok ? t("Bravo !", "Well done!") : t("Pas tout à fait…", "Not quite…")}</p>
+      <p><b>${t("Mot à mot", "Word for word")} :</b> ${t(p.litteral.fr, p.litteral.en)}</p>
+      <p><b>${t("Vrai sens", "Real meaning")} :</b> ${t(p.sens.fr, p.sens.en)}</p>
+      <p><b>${t("En anglais", "In English")} :</b> <i>${p.equivalent.en}</i></p>
+      <button class="btn small" id="next-round" style="margin-top:.6rem">${last ? t("Voir mon score", "See my score") : t("Image suivante", "Next picture")} →</button>
+    </div>`;
+  $("#next-round").addEventListener("click", () => { game.i++; showRound(); });
+  $("#next-round").focus();
+}
+
+function showFinal() {
+  const n = game.order.length, s = game.score;
+  const msg = s >= 8 ? t("Vous parlez darija mieux qu'une machine !", "You speak Darija better than a machine!")
+            : s >= 5 ? t("Pas mal ! Le sens caché, ce n'est pas facile.", "Not bad! Hidden meanings are tricky.")
+            : t("Les proverbes sont un vrai défi… même pour l'IA.", "Proverbs are a real challenge… even for AI.");
+  $("#game").innerHTML = `
+    <div class="game-stage final" style="grid-column:1/-1">
+      <div class="big">${s} / ${n}</div>
+      <p style="font-size:1.2rem">${msg}</p>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn" id="replay">${t("Rejouer", "Play again")}</button>
+        <a class="btn ghost" href="#proverbes">${t("Voir les 10 proverbes", "See the 10 proverbs")}</a>
+      </div>
+    </div>`;
+  $("#replay").addEventListener("click", startGame);
+}
+
+/* ---------- 3. Cartes ---------- */
+const LABEL_CORR = {
+  exacte: t("exact", "exact"),
+  proche: t("proche", "close"),
+  partielle: t("partiel", "partial")
+};
+
+function renderCards(filter) {
+  const list = PROVERBES.filter(p => filter === "all" || p.correspondance === filter);
+  $("#cards").innerHTML = list.map(p => {
+    const n = String(p.id).padStart(2, "0");
+    return `
+    <article class="card">
+      <img src="${p.image}" alt="${p.litteral.fr}" loading="lazy">
+      <div class="card-body">
+        <span class="num">${t("PROVERBE", "PROVERB")} ${n}</span>
+        <p class="ar" lang="ar" style="margin:0">${p.darija}</p>
+        <p class="translit" style="margin:0">${p.translit}</p>
+        <div class="row"><b>${t("Mot à mot", "Word for word")}</b>${t(p.litteral.fr, p.litteral.en)}</div>
+        <div class="row"><b>${t("Vrai sens", "Real meaning")}</b>${t(p.sens.fr, p.sens.en)}</div>
+        <div class="row equiv"><b>${t("Équivalent anglais", "English equivalent")} <span class="badge ${p.correspondance}">${LABEL_CORR[p.correspondance]}</span></b><i>${p.equivalent.en}</i><br><small>${t("En français : " + p.equivalent.fr, "In French: " + p.equivalent.fr)}</small></div>
+        <div class="audios">
+          <div class="media" data-type="audio" data-src="audio/p${n}-darija.mp3" data-label="${encodeURIComponent(t("Écouter en darija", "Listen in Darija"))}"></div>
+          <div class="media" data-type="audio" data-src="audio/p${n}-anglais.mp3" data-label="${encodeURIComponent(t("Écouter en anglais", "Listen in English"))}"></div>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+  setupMedia($("#cards"));
+}
+
+document.querySelectorAll("[data-filter]").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll("[data-filter]").forEach(c => c.setAttribute("aria-pressed", c === chip));
+  renderCards(chip.dataset.filter);
+}));
+
+/* ---------- 4. Résultats ---------- */
+// Les résultats saisis dans la page sont gardés dans le navigateur ;
+// ceux de data.js (RESULTATS) servent de point de départ.
+let results = Object.assign({}, RESULTATS, store.get("amtal-results", {}));
+const VERDICT = {
+  sens: t("Sens ✓", "Meaning ✓"),
+  partiel: t("Partiel ~", "Partial ~"),
+  litteral: t("Littéral ✗", "Literal ✗")
+};
+let current = null; // case en cours de modification
+
+function key(pid, tool) { return pid + "|" + tool; }
+
+function renderResults() {
+  $("#results-table").innerHTML = `
+    <thead><tr><th>${t("Proverbe", "Proverb")}</th>${OUTILS.map(o => `<th>${o}</th>`).join("")}</tr></thead>
+    <tbody>${PROVERBES.map(p => `
+      <tr>
+        <td><span class="ar" lang="ar">${p.darija}</span></td>
+        ${OUTILS.map(o => {
+          const r = results[key(p.id, o)];
+          const v = r && r.verdict;
+          return `<td><button class="cell-btn ${v || ""}" data-pid="${p.id}" data-tool="${o}" title="${r && r.texte ? r.texte.replace(/"/g, "&quot;") : ""}">${v ? VERDICT[v] : t("à tester", "to test")}</button></td>`;
+        }).join("")}
+      </tr>`).join("")}
+    </tbody>`;
+  document.querySelectorAll(".cell-btn").forEach(b => b.addEventListener("click", () => openCell(b)));
+  renderBars();
+}
+
+function barsHTML() {
+  let anyMissing = false;
+  const html = OUTILS.map(o => {
+    const c = { sens: 0, partiel: 0, litteral: 0 }; let done = 0;
+    PROVERBES.forEach(p => { const r = results[key(p.id, o)]; if (r && r.verdict) { c[r.verdict]++; done++; } else anyMissing = true; });
+    const pc = x => done ? (100 * x / done) : 0;
+    return `<div class="bar-row">
+      <b>${o}</b>
+      <div class="bar" role="img" aria-label="${o}: ${c.sens} sens, ${c.partiel} partiel, ${c.litteral} littéral">
+        <span class="s" style="width:${pc(c.sens)}%"></span><span class="p" style="width:${pc(c.partiel)}%"></span><span class="l" style="width:${pc(c.litteral)}%"></span>
+      </div>
+      <span>${c.sens}/${done || 0}</span>
+    </div>`;
+  }).join("");
+  const legend = `<div class="legend3" style="grid-auto-flow:column;justify-content:start;gap:1.2rem">
+      <span><i class="dot" style="background:var(--green)"></i>${t("Sens trouvé", "Meaning found")}</span>
+      <span><i class="dot" style="background:var(--saffron)"></i>${t("Partiel", "Partial")}</span>
+      <span><i class="dot" style="background:var(--terra)"></i>${t("Littéral", "Literal")}</span></div>`;
+  return { html: html + legend, anyMissing };
+}
+
+function renderBars() {
+  const b = barsHTML();
+  $("#bars").innerHTML = b.html;
+  $("#slide-bars").innerHTML = b.html;
+  $("#empty-note").hidden = !b.anyMissing;
+}
+
+function openCell(btn) {
+  const p = PROVERBES.find(x => x.id === Number(btn.dataset.pid));
+  current = key(p.id, btn.dataset.tool);
+  $("#dlg-title").textContent = btn.dataset.tool;
+  $("#dlg-darija").textContent = p.darija;
+  $("#dlg-text").value = (results[current] && results[current].texte) || "";
+  $("#cell-dialog").showModal();
+}
+
+$("#cell-dialog").addEventListener("close", () => {
+  const v = $("#cell-dialog").returnValue;
+  if (current && ["sens", "partiel", "litteral"].includes(v)) {
+    results[current] = { verdict: v, texte: $("#dlg-text").value.trim() };
+    store.set("amtal-results", results);
+    renderResults();
+  }
+  current = null;
+});
+
+/* Petite fenêtre de message (remplace alert/confirm, bloqués dans certains navigateurs) */
+function message(title, text, code, buttons) {
+  $("#msg-title").innerHTML = title;
+  $("#msg-text").innerHTML = text;
+  $("#msg-code").hidden = !code;
+  $("#msg-code").value = code || "";
+  $("#msg-btns").innerHTML = "";
+  buttons.forEach(b => {
+    const el = document.createElement("button");
+    el.type = "button"; el.className = "btn small" + (b.ghost ? " ghost" : "");
+    el.innerHTML = b.label;
+    el.addEventListener("click", () => { if (b.action) b.action(el); if (!b.keep) $("#msg-dialog").close(); });
+    $("#msg-btns").appendChild(el);
+  });
+  $("#msg-dialog").showModal();
+}
+
+$("#export-btn").addEventListener("click", () => {
+  const code = "const RESULTATS = " + JSON.stringify(results, null, 2) + ";";
+  message(t("Exporter les résultats", "Export results"),
+    t("Copiez ce texte et collez-le dans <code>js/data.js</code>, à la place de la ligne <code>const RESULTATS = {};</code>",
+      "Copy this text and paste it into <code>js/data.js</code>, replacing the line <code>const RESULTATS = {};</code>"),
+    code,
+    [{ label: t("Copier", "Copy"), keep: true, action: async el => {
+        try { await navigator.clipboard.writeText(code); el.innerHTML = t("Copié ✓", "Copied ✓"); }
+        catch (e) { $("#msg-code").select(); el.innerHTML = t("Sélectionné : Ctrl+C", "Selected: Ctrl+C"); } } },
+     { label: t("Fermer", "Close"), ghost: true }]);
+});
+$("#reset-btn").addEventListener("click", () => {
+  message(t("Effacer les saisies ?", "Clear entries?"),
+    t("Les résultats saisis dans ce navigateur seront effacés.", "The results entered in this browser will be deleted."), "",
+    [{ label: t("Oui, effacer", "Yes, clear"), action: () => { results = Object.assign({}, RESULTATS); store.set("amtal-results", {}); renderResults(); } },
+     { label: t("Annuler", "Cancel"), ghost: true }]);
+});
+
+/* Si le PDF n'est pas disponible (ex. aperçu en ligne), on cache les boutons */
+fetch("docs/dictionnaire-proverbes.pdf", { method: "HEAD" })
+  .then(r => { if (!r.ok) $("#pdf-links").hidden = true; })
+  .catch(() => { /* fichier local : on laisse les boutons */ });
+
+/* ---------- 5. Audio et vidéo ---------- */
+// Si le fichier existe, on affiche le lecteur ; sinon, un cadre « à générer ».
+function setupMedia(root) {
+  root.querySelectorAll(".media:not([data-ready])").forEach(box => {
+    box.dataset.ready = "1";
+    const type = box.dataset.type, src = box.dataset.src;
+    const label = box.dataset.label ? decodeURIComponent(box.dataset.label) : "";
+    const el = document.createElement(type);
+    el.controls = true; el.preload = "metadata"; el.src = src;
+    if (label) box.innerHTML = `<span class="lbl">${label}</span>`;
+    box.appendChild(el);
+    el.addEventListener("error", () => {
+      box.innerHTML = (label ? `<span class="lbl">${label}</span>` : "") +
+        `<div class="placeholder ${type === "video" ? "big" : ""}"><span aria-hidden="true">${type === "video" ? "🎬" : "🎙️"}</span><span>${t("Fichier à générer", "File to be generated")} · <code>${src}</code></span></div>`;
+    });
+  });
+}
+
+/* ---------- 6. Diaporama ---------- */
+const slides = [...document.querySelectorAll(".slide")];
+let s = 0;
+$("#dots").innerHTML = slides.map(() => "<i></i>").join("");
+function showSlide(n) {
+  s = (n + slides.length) % slides.length;
+  slides.forEach((el, i) => el.classList.toggle("on", i === s));
+  document.querySelectorAll("#dots i").forEach((d, i) => d.classList.toggle("on", i === s));
+}
+$("#prev").addEventListener("click", () => showSlide(s - 1));
+$("#next").addEventListener("click", () => showSlide(s + 1));
+$("#deck").addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") showSlide(s + 1);
+  if (e.key === "ArrowLeft") showSlide(s - 1);
+});
+
+/* ---------- Lecteur du PDF (pages en images) ---------- */
+const PDF_PAGES = 7;
+let pdfPage = 1;
+function showPdfPage(n) {
+  pdfPage = ((n - 1 + PDF_PAGES) % PDF_PAGES) + 1;
+  $("#pdf-page").src = `docs/pages/page-${pdfPage}.png`;
+  $("#pdf-count").textContent = `${pdfPage} / ${PDF_PAGES}`;
+}
+$("#pdf-prev").addEventListener("click", () => showPdfPage(pdfPage - 1));
+$("#pdf-next").addEventListener("click", () => showPdfPage(pdfPage + 1));
+
+/* ---------- 7. Journal des prompts ---------- */
+const PROMPTS = [
+  { titre: t("Test de traduction (le même pour chaque outil)", "Translation test (the same for every tool)"),
+    texte: `Translate into English: الجمل ما كيشوفش حدبتو` },
+  { titre: t("Texte : fiches des proverbes", "Text: proverb sheets"),
+    texte: `Rôle : Tu es un linguiste spécialiste de la darija marocaine et de la traduction vers l'anglais.
+Contexte : Nous préparons un mini-portail universitaire sur la traduction des proverbes marocains par l'IA.
+Tâche : Pour chacun des 10 proverbes ci-dessous, donne : la traduction mot à mot en français et en anglais, le sens réel, et le proverbe anglais le plus proche.
+Format : un tableau à 5 colonnes.
+Style / contrainte : phrases courtes, niveau B1 ; si aucun équivalent n'existe, écris « aucun équivalent exact ».` },
+  { titre: t("Images : illustrations littérales", "Images: literal illustrations"),
+    texte: `Role: You are a children's book illustrator.
+Context: A university web page shows how a machine "imagines" Moroccan proverbs when it only understands the words.
+Task: Draw the LITERAL scene of this proverb: "The camel doesn't see its own hump" — a camel with a huge hump pointing at the small hump of another camel.
+Format: 4:3 landscape, flat vector style, thick dark outlines, warm Moroccan colours (sand, terracotta, blue, green).
+Constraints: no text in the picture, friendly and funny, no real people.` },
+  { titre: t("Son : voix des proverbes et podcast", "Audio: proverb voices and podcast"),
+    texte: `Voix 1 (darija) : voix féminine âgée, chaleureuse, lente, ton de conteuse.
+Voix 2 (anglais) : voix claire, accent neutre, vitesse normale.
+Texte : le proverbe, une pause d'une seconde, puis sa traduction mot à mot.
+Podcast : dialogue de 3 minutes entre deux voix (script complet dans le kit du projet).` },
+  { titre: t("Vidéo : « Le minaret et le barbier »", "Video: \"The minaret and the barber\""),
+    texte: `Animated 2D storybook style, old Moroccan village square at sunset. The tall square minaret of the mosque slowly cracks and falls into a cloud of dust, nobody is hurt. Villagers turn around and all point at the surprised village barber holding his scissors next to his chair. Warm colours, gentle humour, no blood, no violence.` },
+  { titre: t("Page web : ce portail", "Web page: this portal"),
+    texte: `Rôle : Tu es un développeur web qui aide des étudiants débutants.
+Contexte : Projet du module « Initiation à l'IA » : un mini-portail sur la traduction des proverbes marocains par l'IA.
+Tâche : Crée une page web en HTML, CSS et JavaScript avec : un jeu « Devinez le proverbe », 10 fiches avec image et audio, un tableau de résultats avec graphique, un lecteur vidéo, un diaporama et un PDF intégré.
+Format : fichiers séparés (index.html, style.css, main.js), code commenté en français.
+Style / contrainte : bilingue français/anglais, couleurs inspirées du zellige, lisible sur téléphone, accessible.` }
+];
+$("#prompts").innerHTML = PROMPTS.map(p => `
+  <details class="prompt"><summary>${p.titre}</summary><pre>${p.texte}</pre></details>`).join("");
+
+/* ---------- Démarrage ---------- */
+$("#stat-tools").textContent = OUTILS.length;
+startGame();
+renderCards("all");
+renderResults();
+setupMedia(document);
+showSlide(0);

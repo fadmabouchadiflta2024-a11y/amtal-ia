@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Une personne entre au hammam fraîche et ressort rouge et épuisée">
+<title>Une personne entre au hammam fraîche et ressort rouge et épuisée</title>
+<rect width="400" height="300" rx="18" fill="#f5e9d3"/>
+<path d="M0 250 Q100 238 200 248 T400 246 V300 H0 Z" fill="#ecd5a6"/>
+
+<rect x="140" y="60" width="120" height="190" fill="#e8dcc6" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M160 250 V130 Q160 85 200 80 Q240 85 240 130 V250 Z" fill="#3f7d5a" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200 82 V250" stroke="#2b2420" stroke-width="2"/>
+<path d="M150 70 h100" stroke="#2d4f8a" stroke-width="6"/>
+<g fill="#2d4f8a"><path d="M152 100 l8 8 l-8 8 l-8 -8 Z M248 100 l8 8 l-8 8 l-8 -8 Z"/></g>
+<path d="M185 78 q-10 -12 0 -24 q10 -12 0 -24" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M215 70 q-10 -12 0 -24 q10 -12 0 -24" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<g><path d="M67 224 L63 262 M83 224 L87 262" fill="none" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M61 184 L45 222 M89 184 L105 222" fill="none" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 180 Q75 170 92 180 L88 226 L62 226 Z" fill="#2d4f8a" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="75" cy="150" r="22" fill="#d8a274" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M54 144 Q57 124 75 126 Q93 124 96 144 Q83 134 54 144 Z" fill="#2b2420"/>
+<circle cx="68" cy="147" r="2.8" fill="#2b2420"/><circle cx="82" cy="147" r="2.8" fill="#2b2420"/><path d="M67 158 Q75 165 83 158" fill="none" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<rect x="40" y="200" width="20" height="24" rx="3" fill="#e0a23a" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 175 h30 l-8 -8 M130 175 l-8 8" fill="none" stroke="#c0603a" stroke-width="4" stroke-linecap="round"/>
+<g><path d="M317 224 L303 244 L311 262 M333 224 L347 244 L339 262" fill="none" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M311 184 L295 222 M339 184 L355 222" fill="none" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M308 180 Q325 170 342 180 L338 226 L312 226 Z" fill="#fffaf0" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="325" cy="150" r="22" fill="#e06e55" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M304 144 Q307 124 325 126 Q343 124 346 144 Q333 134 304 144 Z" fill="#5a4a40"/>
+<path d="M314 147 h7 M329 147 h7" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M317 162 Q325 156 333 162" fill="none" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<path d="M312 140 q-10 -12 0 -24 q10 -12 0 -24" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M340 132 q-10 -12 0 -24 q10 -12 0 -24" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<path d="M268 175 h30 l-8 -8 M298 175 l-8 8" fill="none" stroke="#c0603a" stroke-width="4" stroke-linecap="round"/>
+<path d="M350 155 q4 8 0 12 q-4 -4 0 -12 Z" fill="#6fb3d9"/>
+
+</svg>

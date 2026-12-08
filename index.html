@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les proverbes marocains voyagent vers l'anglais — Mini-portail IA</title>
+<meta name="claude:search" content="A bilingual French and English academic mini-portal about Moroccan Darija proverbs and how AI translates them. Visitors play a guessing game with funny literal illustrations, browse ten proverb cards with meanings and English equivalents, record translation test results in a table with bar charts, page through slides and a small dictionary. Zellige-inspired colours, warm paper background.">
+<meta name="description" content="Mini-portail académique : l'IA traduit-elle le sens des proverbes marocains, ou seulement les mots ?">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== BARRE DE NAVIGATION ===================== -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#accueil">Amtal<b>.</b>IA</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#projet"><span class="t-fr">Le projet</span><span class="t-en">The project</span></a>
+      <a href="#jeu"><span class="t-fr">Le jeu</span><span class="t-en">The game</span></a>
+      <a href="#proverbes"><span class="t-fr">Les proverbes</span><span class="t-en">Proverbs</span></a>
+      <a href="#resultats"><span class="t-fr">Résultats</span><span class="t-en">Results</span></a>
+      <a href="#medias"><span class="t-fr">Podcast &amp; vidéo</span><span class="t-en">Podcast &amp; video</span></a>
+      <a href="#presentation"><span class="t-fr">Présentation</span><span class="t-en">Slides</span></a>
+      <a href="#dictionnaire"><span class="t-fr">Dictionnaire</span><span class="t-en">Dictionary</span></a>
+      <a href="#methode"><span class="t-fr">Méthode</span><span class="t-en">Method</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Langue / Language">
+      <button type="button" data-set-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+<div class="zellige" aria-hidden="true"></div>
+
+<main>
+
+<!-- ===================== 1. ACCUEIL ===================== -->
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div>
+      <span class="kicker"><span class="t-fr">Mini-portail académique · Initiation à l'IA</span><span class="t-en">Academic mini-portal · Introduction to AI</span></span>
+      <h1>
+        <span class="t-fr">Les proverbes marocains <em>voyagent</em> vers l'anglais</span>
+        <span class="t-en">Moroccan proverbs <em>travel</em> to English</span>
+      </h1>
+      <p class="ar ar-title" lang="ar">الأمثال المغربية كتسافر للإنجليزية</p>
+      <p class="question">
+        <span class="t-fr">L'intelligence artificielle traduit-elle le <b>sens</b>… ou seulement les <b>mots</b> ?</span>
+        <span class="t-en">Does artificial intelligence translate the <b>meaning</b>… or only the <b>words</b>?</span>
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="#jeu"><span class="t-fr">Jouer : devinez le proverbe</span><span class="t-en">Play: guess the proverb</span> →</a>
+        <a class="btn ghost" href="#projet"><span class="t-fr">Découvrir le projet</span><span class="t-en">About the project</span></a>
+      </div>
+      <div class="stats">
+        <div><b>10</b><span class="t-fr">proverbes en darija</span><span class="t-en">Darija proverbs</span></div>
+        <div><b id="stat-tools">3</b><span class="t-fr">outils d'IA testés</span><span class="t-en">AI tools tested</span></div>
+        <div><b>6</b><span class="t-fr">types de contenu</span><span class="t-en">content types</span></div>
+      </div>
+    </div>
+    <figure class="hero-card" style="margin:0">
+      <img src="images/p01-chameau.svg" alt="Illustration littérale : un chameau à la bosse énorme montre la bosse d'un autre chameau">
+      <figcaption class="cap">
+        <span class="ar" lang="ar">الجمل ما كيشوفش حدبتو</span><br>
+        <small><span class="t-fr">« Le chameau ne voit pas sa propre bosse »</span><span class="t-en">"The camel doesn't see its own hump"</span></small>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== 2. LE PROJET (TEXTE) ===================== -->
+<section id="projet">
+  <div class="wrap">
+    <span class="kicker"><span class="t-fr">Texte · question de recherche</span><span class="t-en">Text · research question</span></span>
+    <h2><span class="t-fr">Pourquoi les proverbes ?</span><span class="t-en">Why proverbs?</span></h2>
+    <p class="lead">
+      <span class="t-fr">Un proverbe dit une chose avec des mots et en veut dire une autre. « Le chameau ne voit pas sa bosse » ne parle pas de chameaux : il parle de nous. Pour bien le traduire, il faut comprendre la culture, pas seulement le vocabulaire. C'est donc un test idéal pour l'intelligence artificielle.</span>
+      <span class="t-en">A proverb says one thing with its words and means another. "The camel doesn't see its hump" is not about camels: it is about us. To translate it well, you need to understand the culture, not just the vocabulary. That makes it an ideal test for artificial intelligence.</span>
+    </p>
+    <div class="two-col" style="margin-top:2rem">
+      <div class="panel">
+        <h3><span class="t-fr">Notre hypothèse</span><span class="t-en">Our hypothesis</span></h3>
+        <p><span class="t-fr">La darija est une langue <b>peu dotée</b> : on trouve beaucoup moins de textes en darija sur Internet qu'en anglais ou en français. Or une IA apprend à partir des données. Nous supposons donc que les outils d'IA vont souvent traduire les proverbes <b>mot à mot</b>, sans retrouver leur sens.</span><span class="t-en">Darija is a <b>low-resource</b> language: there are far fewer Darija texts online than English or French ones. Yet AI learns from data. We therefore expect AI tools to often translate proverbs <b>word for word</b>, missing their meaning.</span></p>
+        <p><span class="t-fr">Les illustrations de ce portail montrent volontairement le sens <b>littéral</b> : c'est ce qu'« imagine » une machine qui ne comprend que les mots.</span><span class="t-en">The illustrations on this portal deliberately show the <b>literal</b> meaning: what a machine that only understands words would "imagine".</span></p>
+      </div>
+      <div class="panel">
+        <h3><span class="t-fr">Notre méthode</span><span class="t-en">Our method</span></h3>
+        <ol class="steps">
+          <li><span class="t-fr">Choisir 10 proverbes marocains connus, et vérifier leur sens avec des locuteurs natifs.</span><span class="t-en">Choose 10 well-known Moroccan proverbs and check their meaning with native speakers.</span></li>
+          <li><span class="t-fr">Donner à chaque outil d'IA <b>exactement la même consigne</b> : « Translate into English: … » (prompt <i>zero-shot</i>).</span><span class="t-en">Give each AI tool <b>exactly the same instruction</b>: "Translate into English: …" (a <i>zero-shot</i> prompt).</span></li>
+          <li><span class="t-fr">Classer chaque réponse selon trois niveaux :</span><span class="t-en">Rate each answer on three levels:</span>
+            <div class="legend3">
+              <span><i class="dot" style="background:var(--green)"></i><span class="t-fr"><b>Sens trouvé</b> : le sens réel est rendu.</span><span class="t-en"><b>Meaning found</b>: the real meaning is conveyed.</span></span>
+              <span><i class="dot" style="background:var(--saffron)"></i><span class="t-fr"><b>Partiel</b> : l'idée est là, mais incomplète.</span><span class="t-en"><b>Partial</b>: the idea is there, but incomplete.</span></span>
+              <span><i class="dot" style="background:var(--terra)"></i><span class="t-fr"><b>Littéral</b> : seulement les mots.</span><span class="t-en"><b>Literal</b>: words only.</span></span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. LE JEU (IMAGES) ===================== -->
+<section id="jeu">
+  <div class="wrap">
+    <span class="kicker"><span class="t-fr">Images · jeu interactif</span><span class="t-en">Images · interactive game</span></span>
+    <h2><span class="t-fr">Devinez le proverbe !</span><span class="t-en">Guess the proverb!</span></h2>
+    <p class="lead"><span class="t-fr">L'image montre un proverbe pris au pied de la lettre. Saurez-vous le reconnaître ?</span><span class="t-en">The picture shows a proverb taken literally. Can you recognise it?</span></p>
+    <div class="game" id="game"><!-- rempli par js/main.js --></div>
+  </div>
+</section>
+
+<!-- ===================== 4. LES 10 PROVERBES (TEXTE + IMAGES + SON) ===================== -->
+<section id="proverbes">
+  <div class="wrap">
+    <span class="kicker"><span class="t-fr">Texte · images · son</span><span class="t-en">Text · images · audio</span></span>
+    <h2><span class="t-fr">Les 10 proverbes</span><span class="t-en">The 10 proverbs</span></h2>
+    <p class="lead"><span class="t-fr">Pour chaque proverbe : le mot à mot, le vrai sens, et le proverbe anglais le plus proche. Écoutez-le en darija puis en anglais.</span><span class="t-en">For each proverb: the word-for-word version, the real meaning, and the closest English proverb. Listen to it in Darija, then in English.</span></p>
+    <div class="filters" role="group" aria-label="Filtre">
+      <button class="chip" data-filter="all" aria-pressed="true"><span class="t-fr">Tous</span><span class="t-en">All</span></button>
+      <button class="chip" data-filter="exacte" aria-pressed="false"><span class="t-fr">Équivalent exact</span><span class="t-en">Exact equivalent</span></button>
+      <button class="chip" data-filter="proche" aria-pressed="false"><span class="t-fr">Équivalent proche</span><span class="t-en">Close equivalent</span></button>
+      <button class="chip" data-filter="partielle" aria-pressed="false"><span class="t-fr">Équivalent partiel</span><span class="t-en">Partial equivalent</span></button>
+    </div>
+    <div class="cards" id="cards"><!-- rempli par js/main.js --></div>
+  </div>
+</section>
+
+<!-- ===================== 5. RÉSULTATS DU TEST ===================== -->
+<section id="resultats">
+  <div class="wrap">
+    <span class="kicker"><span class="t-fr">Infographie · résultats</span><span class="t-en">Infographic · results</span></span>
+    <h2><span class="t-fr">Ce que les machines ont compris</span><span class="t-en">What the machines understood</span></h2>
+    <p class="lead"><span class="t-fr">Cliquez sur une case pour noter la traduction obtenue et son niveau. Le graphique se met à jour tout seul.</span><span class="t-en">Click a cell to record the translation obtained and its level. The chart updates by itself.</span></p>
+    <div class="results-wrap"><table class="results" id="results-table"></table></div>
+    <div class="bars" id="bars"></div>
+    <div class="empty-note" id="empty-note" hidden><span class="t-fr">Le test n'est pas encore terminé : les cases vides restent à compléter par l'équipe.</span><span class="t-en">The test is not finished yet: empty cells are still to be filled in by the team.</span></div>
+    <div class="btn-row" style="margin-top:1.2rem">
+      <button class="btn small ghost" id="export-btn"><span class="t-fr">Exporter les résultats</span><span class="t-en">Export results</span></button>
+      <button class="btn small ghost" id="reset-btn"><span class="t-fr">Effacer mes saisies</span><span class="t-en">Clear my entries</span></button>
+    </div>
+  </div>
+</section>
+
+<dialog id="cell-dialog">
+  <form method="dialog">
+    <h3 id="dlg-title"></h3>
+    <p class="ar" lang="ar" id="dlg-darija" style="font-size:1.5rem;margin:.2rem 0"></p>
+    <label for="dlg-text"><span class="t-fr">Traduction donnée par l'outil :</span><span class="t-en">Translation given by the tool:</span></label>
+    <textarea id="dlg-text"></textarea>
+    <div class="verdict-btns">
+      <button class="btn small" style="background:var(--green);border-color:var(--green)" value="sens"><span class="t-fr">Sens trouvé</span><span class="t-en">Meaning found</span></button>
+      <button class="btn small" style="background:var(--saffron);border-color:var(--saffron);color:var(--ink)" value="partiel"><span class="t-fr">Partiel</span><span class="t-en">Partial</span></button>
+      <button class="btn small" style="background:var(--terra);border-color:var(--terra)" value="litteral"><span class="t-fr">Littéral</span><span class="t-en">Literal</span></button>
+      <button class="btn small ghost" value="cancel"><span class="t-fr">Annuler</span><span class="t-en">Cancel</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="msg-dialog">
+  <h3 id="msg-title"></h3>
+  <p id="msg-text"></p>
+  <textarea id="msg-code" readonly hidden style="font-family:monospace;font-size:.8rem;min-height:160px"></textarea>
+  <div class="verdict-btns" id="msg-btns"></div>
+</dialog>
+
+<!-- ===================== 6. PODCAST ET VIDÉO ===================== -->
+<section id="medias">
+  <div class="wrap">
+    <span class="kicker"><span class="t-fr">Son · vidéo</span><span class="t-en">Audio · video</span></span>
+    <h2><span class="t-fr">Écouter et regarder</span><span class="t-en">Listen and watch</span></h2>
+    <div class="media-grid">
+      <div class="panel">
+        <h3><span class="t-fr">Podcast : « Pourquoi l'IA ne comprend pas la darija ? »</span><span class="t-en">Podcast: "Why doesn't AI understand Darija?"</span></h3>
+        <p><span class="t-fr">Deux voix de synthèse discutent de nos résultats et de la place des langues peu dotées dans l'IA (≈ 3 min).</span><span class="t-en">Two synthetic voices discuss our results and the place of low-resource languages in AI (≈ 3 min).</span></p>
+        <div class="media" data-type="audio" data-src="audio/podcast.mp3"></div>
+      </div>
+      <div class="panel">
+        <h3><span class="t-fr">Vidéo : « Le minaret et le barbier »</span><span class="t-en">Video: "The minaret and the barber"</span></h3>
+        <p><span class="t-fr">Une courte histoire animée qui raconte le proverbe <span class="ar" lang="ar">طاحت الصومعة علّقو الحجّام</span> (≈ 45 s).</span><span class="t-en">A short animated story telling the proverb <span class="ar" lang="ar">طاحت الصومعة علّقو الحجّام</span> (≈ 45 s).</span></p>
+        <div class="media" data-type="video" data-src="video/minaret-barbier.mp4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. PRÉSENTATION ===================== -->
+<section id="presentation">
+  <div class="wrap">
+    <span class="kicker"><span class="t-fr">Présentation</span><span class="t-en">Slides</span></span>
+    <h2><span class="t-fr">Le projet en 7 diapositives</span><span class="t-en">The project in 7 slides</span></h2>
+    <div class="deck" tabindex="0" aria-roledescription="diaporama" id="deck">
+      <div class="slides" id="slides">
+        <div class="slide cover">
+          <p class="ar" lang="ar">الأمثال المغربية كتسافر للإنجليزية</p>
+          <h3><span class="t-fr">Les proverbes marocains voyagent vers l'anglais</span><span class="t-en">Moroccan proverbs travel to English</span></h3>
+          <p><span class="t-fr">Mini-portail · Module Initiation à l'IA</span><span class="t-en">Mini-portal · Introduction to AI module</span></p>
+        </div>
+        <div class="slide">
+          <h3><span class="t-fr">1. La question</span><span class="t-en">1. The question</span></h3>
+          <p><span class="t-fr">L'IA traduit-elle le <b>sens</b> d'un proverbe marocain, ou seulement ses <b>mots</b> ?</span><span class="t-en">Does AI translate the <b>meaning</b> of a Moroccan proverb, or only its <b>words</b>?</span></p>
+          <p><span class="t-fr"><b>Hypothèse :</b> la darija a peu de données en ligne → traductions souvent littérales.</span><span class="t-en"><b>Hypothesis:</b> Darija has little data online → translations are often literal.</span></p>
+        </div>
+        <div class="slide">
+          <h3><span class="t-fr">2. La méthode</span><span class="t-en">2. The method</span></h3>
+          <ul>
+            <li><span class="t-fr">10 proverbes vérifiés par des locuteurs natifs</span><span class="t-en">10 proverbs checked by native speakers</span></li>
+            <li><span class="t-fr">3 outils d'IA, une seule consigne identique (zero-shot)</span><span class="t-en">3 AI tools, one identical instruction (zero-shot)</span></li>
+            <li><span class="t-fr">3 niveaux : sens trouvé · partiel · littéral</span><span class="t-en">3 levels: meaning found · partial · literal</span></li>
+          </ul>
+        </div>
+        <div class="slide">
+          <div class="slide-cols">
+            <img src="images/p07-serpent-corde.svg" alt="" style="border-radius:12px">
+            <div>
+              <p class="ar" lang="ar">اللي عضّو الحنش كيخاف من الحبل</p>
+              <p><b><span class="t-fr">Mot à mot :</span><span class="t-en">Word for word:</span></b> Whoever was bitten by a snake is afraid of the rope.</p>
+              <p><b><span class="t-fr">Équivalent :</span><span class="t-en">Equivalent:</span></b> Once bitten, twice shy.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide">
+          <h3><span class="t-fr">3. Les résultats</span><span class="t-en">3. The results</span></h3>
+          <div id="slide-bars" class="bars" style="margin:0"></div>
+        </div>
+        <div class="slide">
+          <h3><span class="t-fr">4. Pourquoi ?</span><span class="t-en">4. Why?</span></h3>
+          <ul>
+            <li><span class="t-fr"><b>Les données</b> sont le carburant de l'IA : peu de darija = peu d'apprentissage.</span><span class="t-en"><b>Data</b> is AI's fuel: little Darija = little learning.</span></li>
+            <li><span class="t-fr"><b>Biais</b> : les langues dominantes sont mieux servies.</span><span class="t-en"><b>Bias</b>: dominant languages are better served.</span></li>
+            <li><span class="t-fr"><b>Le prompt</b> compte : avec du contexte, la réponse s'améliore.</span><span class="t-en"><b>The prompt</b> matters: with context, the answer improves.</span></li>
+          </ul>
+        </div>
+        <div class="slide cover">
+          <h3><span class="t-fr">L'IA traduit les mots.<br>L'humain traduit la culture.</span><span class="t-en">AI translates words.<br>Humans translate culture.</span></h3>
+          <p><span class="t-fr">L'IA est un bon point de départ ; un locuteur natif reste indispensable pour vérifier.</span><span class="t-en">AI is a good starting point; a native speaker is still essential to check.</span></p>
+        </div>
+      </div>
+      <div class="deck-nav">
+        <button type="button" id="prev" aria-label="Précédent">←</button>
+        <div class="dots" id="dots"></div>
+        <button type="button" id="next" aria-label="Suivant">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 8. DICTIONNAIRE PDF ===================== -->
+<section id="dictionnaire">
+  <div class="wrap">
+    <span class="kicker"><span class="t-fr">Document PDF</span><span class="t-en">PDF document</span></span>
+    <h2><span class="t-fr">Petit dictionnaire des proverbes</span><span class="t-en">A small dictionary of proverbs</span></h2>
+    <p class="lead"><span class="t-fr">Les 10 proverbes en darija, en français et en anglais, à lire ici ou à imprimer.</span><span class="t-en">The 10 proverbs in Darija, French and English, to read here or print.</span></p>
+    <div class="btn-row" id="pdf-links">
+      <a class="btn small" href="docs/dictionnaire-proverbes.pdf" download><span class="t-fr">Télécharger le PDF</span><span class="t-en">Download the PDF</span></a>
+      <a class="btn small ghost" href="docs/dictionnaire-proverbes.pdf" target="_blank" rel="noopener"><span class="t-fr">Ouvrir dans un nouvel onglet</span><span class="t-en">Open in a new tab</span></a>
+    </div>
+    <!-- Lecteur du PDF : chaque page du PDF est affichée comme une image (fonctionne sur tous les navigateurs) -->
+    <div class="pdf-viewer" id="pdf-viewer">
+      <img id="pdf-page" src="docs/pages/page-1.png" alt="Page du dictionnaire">
+      <div class="pdf-nav">
+        <button type="button" id="pdf-prev" aria-label="Page précédente">←</button>
+        <span id="pdf-count">1 / 7</span>
+        <button type="button" id="pdf-next" aria-label="Page suivante">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 9. MÉTHODE : COMMENT LE PORTAIL A ÉTÉ CRÉÉ ===================== -->
+<section id="methode">
+  <div class="wrap">
+    <span class="kicker"><span class="t-fr">Coulisses</span><span class="t-en">Behind the scenes</span></span>
+    <h2><span class="t-fr">Comment ce portail a été créé</span><span class="t-en">How this portal was made</span></h2>
+    <p class="lead"><span class="t-fr">Chaque contenu a été généré avec un outil d'IA générative, puis vérifié par l'équipe.</span><span class="t-en">Each piece of content was generated with a generative AI tool, then checked by the team.</span></p>
+
+    <table class="tool-table">
+      <thead><tr><th><span class="t-fr">Contenu</span><span class="t-en">Content</span></th><th><span class="t-fr">Type d'outil d'IA</span><span class="t-en">Type of AI tool</span></th><th><span class="t-fr">Vérification humaine</span><span class="t-en">Human check</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="t-fr">Textes et traductions</span><span class="t-en">Texts and translations</span></td><td><span class="t-fr">Assistant conversationnel (Claude)</span><span class="t-en">Chatbot (Claude)</span></td><td><span class="t-fr">Sens vérifié par des locuteurs natifs</span><span class="t-en">Meaning checked by native speakers</span></td></tr>
+        <tr><td><span class="t-fr">Illustrations</span><span class="t-en">Illustrations</span></td><td><span class="t-fr">IA générant des dessins vectoriels</span><span class="t-en">AI generating vector drawings</span></td><td><span class="t-fr">Fidélité au sens littéral</span><span class="t-en">Faithful to the literal meaning</span></td></tr>
+        <tr><td><span class="t-fr">Voix et podcast</span><span class="t-en">Voices and podcast</span></td><td><span class="t-fr">Synthèse vocale</span><span class="t-en">Text-to-speech</span></td><td><span class="t-fr">Prononciation de la darija</span><span class="t-en">Darija pronunciation</span></td></tr>
+        <tr><td><span class="t-fr">Vidéo</span><span class="t-en">Video</span></td><td><span class="t-fr">Générateur de vidéo</span><span class="t-en">Video generator</span></td><td><span class="t-fr">Respect de l'histoire et de la culture</span><span class="t-en">Faithful to the story and culture</span></td></tr>
+        <tr><td><span class="t-fr">Présentation et PDF</span><span class="t-en">Slides and PDF</span></td><td><span class="t-fr">Assistant conversationnel</span><span class="t-en">Chatbot</span></td><td><span class="t-fr">Relecture complète</span><span class="t-en">Full proofreading</span></td></tr>
+        <tr><td><span class="t-fr">Page web</span><span class="t-en">Web page</span></td><td><span class="t-fr">Assistant conversationnel (code HTML, CSS, JavaScript)</span><span class="t-en">Chatbot (HTML, CSS, JavaScript code)</span></td><td><span class="t-fr">Test sur ordinateur et téléphone</span><span class="t-en">Tested on computer and phone</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:3rem"><span class="t-fr">Liens avec le cours</span><span class="t-en">Links with the course</span></h3>
+    <div class="course-links">
+      <div class="panel"><span class="ch">SECTION II · p. 24</span><h3><span class="t-fr">Les données</span><span class="t-en">Data</span></h3><p><span class="t-fr">Les données sont le « carburant » de l'IA. Peu de darija en ligne = peu d'apprentissage.</span><span class="t-en">Data is the "fuel" of AI. Little Darija online = little learning.</span></p></div>
+      <div class="panel"><span class="ch">SECTION III · p. 40</span><h3><span class="t-fr">Multimodalité</span><span class="t-en">Multimodality</span></h3><p><span class="t-fr">Texte, image, son, vidéo : ce portail utilise plusieurs types de sorties de l'IA générative.</span><span class="t-en">Text, image, sound, video: this portal uses several kinds of generative AI output.</span></p></div>
+      <div class="panel"><span class="ch">SECTION IV · p. 51–57</span><h3><span class="t-fr">Biais et société</span><span class="t-en">Bias and society</span></h3><p><span class="t-fr">Les langues peu représentées sont moins bien traitées ; le traducteur humain reste utile.</span><span class="t-en">Under-represented languages are handled less well; human translators are still useful.</span></p></div>
+      <div class="panel"><span class="ch">SECTION V · p. 62–68</span><h3><span class="t-fr">Prompt engineering</span><span class="t-en">Prompt engineering</span></h3><p><span class="t-fr">Test en <i>zero-shot</i> ; contenus créés avec des prompts complets (rôle, contexte, tâche, format, style).</span><span class="t-en"><i>Zero-shot</i> test; content created with full prompts (role, context, task, format, style).</span></p></div>
+    </div>
+
+    <h3 style="margin-top:3rem"><span class="t-fr">Journal des prompts</span><span class="t-en">Prompt log</span></h3>
+    <div id="prompts"><!-- rempli par js/main.js --></div>
+
+    <div class="panel" style="margin-top:2rem;border-left:5px solid var(--terra)">
+      <h3><span class="t-fr">Limites de notre travail</span><span class="t-en">Limits of our work</span></h3>
+      <ul>
+        <li><span class="t-fr">10 proverbes et 3 outils : c'est un petit échantillon, pas une étude complète.</span><span class="t-en">10 proverbs and 3 tools: a small sample, not a full study.</span></li>
+        <li><span class="t-fr">Les outils d'IA changent vite : les résultats peuvent être différents dans quelques mois.</span><span class="t-en">AI tools change fast: results may differ in a few months.</span></li>
+        <li><span class="t-fr">La darija s'écrit de plusieurs façons (lettres arabes ou latines) : cela peut changer la réponse de l'IA.</span><span class="t-en">Darija is written in several ways (Arabic or Latin letters): this can change the AI's answer.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10. ÉQUIPE ===================== -->
+<section id="equipe">
+  <div class="wrap">
+    <span class="kicker"><span class="t-fr">L'équipe</span><span class="t-en">The team</span></span>
+    <h2><span class="t-fr">Qui a fait quoi ?</span><span class="t-en">Who did what?</span></h2>
+    <!-- Remplacez « Prénom NOM » par les vrais noms, et les initiales dans les cercles. -->
+    <div class="team">
+      <div class="member"><div class="avatar" style="background:var(--blue)">P1</div><b>Prénom NOM</b><br><small><span class="t-fr">Textes et recherche</span><span class="t-en">Texts and research</span></small></div>
+      <div class="member"><div class="avatar" style="background:var(--green)">P2</div><b>Prénom NOM</b><br><small><span class="t-fr">Images et jeu</span><span class="t-en">Images and game</span></small></div>
+      <div class="member"><div class="avatar" style="background:var(--terra)">P3</div><b>Prénom NOM</b><br><small><span class="t-fr">Son et vidéo</span><span class="t-en">Audio and video</span></small></div>
+      <div class="member"><div class="avatar" style="background:var(--saffron)">P4</div><b>Prénom NOM</b><br><small><span class="t-fr">Page web et présentation</span><span class="t-en">Web page and slides</span></small></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="zellige" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <p><b>Amtal.IA</b> — <span class="t-fr">Projet du module « Initiation à l'IA », 2026.</span><span class="t-en">Project for the "Introduction to AI" module, 2026.</span></p>
+    <p class="disclose"><span class="t-fr">Transparence : les contenus de ce portail ont été générés avec des outils d'intelligence artificielle générative, puis vérifiés et corrigés par l'équipe. Les illustrations montrent volontairement le sens littéral des proverbes.</span><span class="t-en">Transparency: the content of this portal was generated with generative AI tools, then checked and corrected by the team. The illustrations deliberately show the literal meaning of the proverbs.</span></p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

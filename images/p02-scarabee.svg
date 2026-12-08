@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Une mère scarabée regarde son petit et voit une gazelle">
+<title>Une mère scarabée regarde son petit et voit une gazelle</title>
+<rect width="400" height="300" rx="18" fill="#f5e9d3"/>
+<path d="M0 250 Q100 238 200 248 T400 246 V300 H0 Z" fill="#ecd5a6"/>
+
+<g transform="translate(120 205)">
+ <path d="M-30 -10 l-22 -16 M-30 6 l-26 4 M-24 20 l-18 18 M30 -10 l22 -16 M30 6 l26 4 M24 20 l18 18" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+ <ellipse cx="0" cy="0" rx="44" ry="32" fill="#3b2f55" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -32 V32" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="40" cy="-22" r="17" fill="#3b2f55" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M48 -36 q8 -20 22 -22 M40 -38 q0 -20 10 -28" fill="none" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+ <path transform="translate(38 -24) scale(0.7)" d="M0 6 C-14 -6 -6 -16 0 -8 C6 -16 14 -6 0 6 Z" fill="#e98aa5" stroke="#2b2420" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path transform="translate(50 -20) scale(0.7)" d="M0 6 C-14 -6 -6 -16 0 -8 C6 -16 14 -6 0 6 Z" fill="#e98aa5" stroke="#2b2420" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(250 228) scale(.5)">
+ <path d="M-30 -10 l-22 -16 M-30 6 l-26 4 M30 -10 l22 -16 M30 6 l26 4" stroke="#2b2420" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+ <ellipse cx="0" cy="0" rx="44" ry="32" fill="#3b2f55" stroke="#2b2420" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 -32 V32" stroke="#2b2420" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="-40" cy="-18" r="17" fill="#3b2f55" stroke="#2b2420" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="-46" cy="-22" r="5" fill="#fffaf0"/><path d="M-48 -34 q-10 -18 -22 -18" fill="none" stroke="#2b2420" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<circle cx="178" cy="160" r="6" fill="#fffaf0" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="194" cy="138" r="9" fill="#fffaf0" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190 108 Q170 60 215 48 Q240 15 290 34 Q340 22 352 62 Q385 88 352 116 Q340 140 290 130 Q240 145 215 125 Q182 130 190 108 Z" fill="#fffaf0" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(275 88)">
+ <path d="M-26 8 l-4 26 M-14 10 l2 24 M16 10 l-2 24 M26 6 l6 26" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+ <ellipse cx="0" cy="0" rx="32" ry="15" fill="#d9a35f" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M24 -6 L36 -30 L46 -26 L36 2 Z" fill="#d9a35f" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+ <ellipse cx="44" cy="-32" rx="12" ry="7" fill="#d9a35f" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M38 -38 q-6 -16 4 -24 M44 -38 q2 -16 12 -20" fill="none" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle cx="48" cy="-34" r="2" fill="#2b2420"/><path d="M-32 -2 q-8 -6 -6 -12" fill="none" stroke="#2b2420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M232 56 l4 -8 l4 8 l-4 8 Z M335 112 l3 -6 l3 6 l-3 6 Z" fill="#e0a23a"/>
+
+</svg>
