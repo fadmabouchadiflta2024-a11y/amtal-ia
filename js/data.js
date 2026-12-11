@@ -351,5 +351,8 @@ const RESULTATS2 = {
   "7|Google Traduction":  { verdict: "erreur",   texte: "For a melody organ, like a cave from a rope" },
   "8|Google Traduction":  { verdict: "erreur",   texte: "Yedd we7da if you don't agree (langue détectée : tamazight)" },
   "9|Google Traduction":  { verdict: "erreur",   texte: "Lfomm lmesdoud ma tdekhlou dbbana (langue détectée : anglais, pas de traduction)" },
-  "10|Google Traduction": { verdict: "erreur",   texte: "Under a silo, hang for size" }
+  "10|Google Traduction": { verdict: "erreur",   texte: "Under a silo, hang for size" },
+  "1|ChatGPT":  { verdict: "erreur", texte: "His mother doesn't see his aunt." },
+  "2|ChatGPT":  { verdict: "sens",   texte: "Every little chick is beautiful in its mother's eyes. It means that a mother always sees her child as beautiful, no matter what." },
+  "3|ChatGPT":  { verdict: "erreur", texte: "You couldn't find any, so you added more to it. (The exact meaning may depend on the Moroccan Darija context.)" }
 };
