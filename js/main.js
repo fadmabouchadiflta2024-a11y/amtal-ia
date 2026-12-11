@@ -24,9 +24,14 @@ function setLang(lang) {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setLang === lang));
   store.set("amtal-lang", lang);
+  // Podcast et vidéo : on recharge la version dans la langue choisie
+  document.querySelectorAll(".media[data-src-en][data-ready]").forEach(box => {
+    box.removeAttribute("data-ready"); box.innerHTML = "";
+    setupMedia(box.parentElement);
+  });
 }
 document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
-setLang(store.get("amtal-lang", "fr"));
+setLang(store.get("amtal-lang", "en"));
 
 /* ---------- 2. Jeu ---------- */
 const game = { order: [], i: 0, score: 0 };
@@ -271,7 +276,8 @@ fetch("docs/dictionnaire-proverbes.pdf", { method: "HEAD" })
 function setupMedia(root) {
   root.querySelectorAll(".media:not([data-ready])").forEach(box => {
     box.dataset.ready = "1";
-    const type = box.dataset.type, src = box.dataset.src;
+    const lang = document.documentElement.dataset.lang;
+    const type = box.dataset.type, src = box.dataset["src" + (lang === "fr" ? "Fr" : "En")] || box.dataset.src;
     const label = box.dataset.label ? decodeURIComponent(box.dataset.label) : "";
     const el = document.createElement(type);
     el.controls = true; el.preload = "metadata"; el.src = src;
@@ -314,40 +320,66 @@ $("#pdf-next").addEventListener("click", () => showPdfPage(pdfPage + 1));
 /* ---------- 7. Journal des prompts ---------- */
 const PROMPTS = [
   { titre: t("Test de traduction (le même pour chaque outil)", "Translation test (the same for every tool)"),
-    texte: `Translate into English: الجمل ما كيشوفش حدبتو` },
+    en: `Translate into English: الجمل ما كيشوفش حدبتو`,
+    fr: `Translate into English: الجمل ما كيشوفش حدبتو` },
   { titre: t("Texte : fiches des proverbes", "Text: proverb sheets"),
-    texte: `Rôle : Tu es un linguiste spécialiste de la darija marocaine et de la traduction vers l'anglais.
-Contexte : Nous préparons un mini-portail universitaire sur la traduction des proverbes marocains par l'IA.
-Tâche : Pour chacun des 10 proverbes ci-dessous, donne : la traduction mot à mot en français et en anglais, le sens réel, et le proverbe anglais le plus proche.
+    en: `Role: You are a linguist specialised in Moroccan Darija and in translation into English.
+Context: I am preparing a university mini-portal about how AI translates Moroccan proverbs.
+Task: For each of the 10 proverbs below, give: the word-for-word translation in English and French, the real meaning, and the closest English proverb.
+Format: a 5-column table.
+Style / constraint: short sentences, B1 level; if no equivalent exists, write "no exact equivalent".`,
+    fr: `Rôle : Tu es un linguiste spécialiste de la darija marocaine et de la traduction vers l'anglais.
+Contexte : Je prépare un mini-portail universitaire sur la traduction des proverbes marocains par l'IA.
+Tâche : Pour chacun des 10 proverbes ci-dessous, donne : la traduction mot à mot en anglais et en français, le sens réel, et le proverbe anglais le plus proche.
 Format : un tableau à 5 colonnes.
 Style / contrainte : phrases courtes, niveau B1 ; si aucun équivalent n'existe, écris « aucun équivalent exact ».` },
   { titre: t("Images : illustrations littérales", "Images: literal illustrations"),
-    texte: `Role: You are a children's book illustrator.
+    en: `Role: You are a children's book illustrator.
 Context: A university web page shows how a machine "imagines" Moroccan proverbs when it only understands the words.
 Task: Draw the LITERAL scene of this proverb: "The camel doesn't see its own hump" — a camel with a huge hump pointing at the small hump of another camel.
 Format: 4:3 landscape, flat vector style, thick dark outlines, warm Moroccan colours (sand, terracotta, blue, green).
-Constraints: no text in the picture, friendly and funny, no real people.` },
+Constraints: no text in the picture, friendly and funny, no real people.`,
+    fr: `Rôle : Tu es illustrateur de livres pour enfants.
+Contexte : Une page web universitaire montre comment une machine « imagine » les proverbes marocains quand elle ne comprend que les mots.
+Tâche : Dessine la scène LITTÉRALE de ce proverbe : « Le chameau ne voit pas sa propre bosse » — un chameau à la bosse énorme qui montre la petite bosse d'un autre chameau.
+Format : paysage 4:3, style vectoriel plat, contours sombres épais, couleurs chaudes du Maroc (sable, terre cuite, bleu, vert).
+Contraintes : pas de texte dans l'image, ton drôle et amical, pas de personnes réelles.` },
   { titre: t("Son : voix des proverbes et podcast", "Audio: proverb voices and podcast"),
-    texte: `Outil : synthèse vocale neuronale Piper (modèles libres).
+    en: `Tool: Piper neural text-to-speech (open models).
+Darija voice: female Arabic voice (ar_JO), slow pace.
+English voice: female British voice (en_GB), normal pace.
+Podcast: a 3-minute dialogue between two voices (one female, one male), in English and in French, written from the real test results.`,
+    fr: `Outil : synthèse vocale neuronale Piper (modèles libres).
 Voix darija : voix arabe féminine (ar_JO), débit lent.
 Voix anglaise : voix britannique féminine (en_GB), débit normal.
-Podcast : dialogue de 3 minutes entre deux voix françaises (une féminine, une masculine), écrit à partir des résultats réels du test.` },
+Podcast : dialogue de 3 minutes entre deux voix (une féminine, une masculine), en anglais et en français, écrit à partir des résultats réels du test.` },
   { titre: t("Vidéo : « Le minaret et le barbier »", "Video: \"The minaret and the barber\""),
-    texte: `Style : livre illustré en 2D, place d'un village marocain au coucher du soleil.
+    en: `Style: 2D picture-book, a Moroccan village square at sunset.
+Scene 1: the barber cuts hair at the foot of the old minaret.
+Scene 2: the minaret collapses in a cloud of dust; nobody is hurt.
+Scene 3: the whole village points at the surprised barber, scissors in hand.
+Scene 4: final card with the proverb in Darija, its translation and its meaning.
+Constraints: gentle humour, no violence, subtitles, synthetic narration (English version and French version).`,
+    fr: `Style : livre illustré en 2D, place d'un village marocain au coucher du soleil.
 Scène 1 : le barbier coupe les cheveux au pied du vieux minaret.
 Scène 2 : le minaret s'effondre dans un nuage de poussière ; personne n'est blessé.
 Scène 3 : tout le village montre du doigt le barbier, surpris, ses ciseaux à la main.
 Scène 4 : carte finale avec le proverbe en darija, sa traduction et son sens.
-Contraintes : humour doux, pas de violence, sous-titres en français, narration de synthèse.` },
+Contraintes : humour doux, pas de violence, sous-titres, narration de synthèse (version anglaise et version française).` },
   { titre: t("Page web : ce portail", "Web page: this portal"),
-    texte: `Rôle : Tu es un développeur web qui aide des étudiants débutants.
+    en: `Role: You are a web developer who helps beginner students.
+Context: Project for the "Introduction to AI" module: a mini-portal about how AI translates Moroccan proverbs.
+Task: Create a web page in HTML, CSS and JavaScript with: a "Guess the proverb" game, 10 cards with picture and audio, a results table with a chart, a video player, a slideshow and an embedded PDF.
+Format: separate files (index.html, style.css, main.js), commented code.
+Style / constraint: English first with a French option, zellige-inspired colours, readable on a phone, accessible.`,
+    fr: `Rôle : Tu es un développeur web qui aide des étudiants débutants.
 Contexte : Projet du module « Initiation à l'IA » : un mini-portail sur la traduction des proverbes marocains par l'IA.
 Tâche : Crée une page web en HTML, CSS et JavaScript avec : un jeu « Devinez le proverbe », 10 fiches avec image et audio, un tableau de résultats avec graphique, un lecteur vidéo, un diaporama et un PDF intégré.
-Format : fichiers séparés (index.html, style.css, main.js), code commenté en français.
-Style / contrainte : bilingue français/anglais, couleurs inspirées du zellige, lisible sur téléphone, accessible.` }
+Format : fichiers séparés (index.html, style.css, main.js), code commenté.
+Style / contrainte : anglais d'abord avec option française, couleurs inspirées du zellige, lisible sur téléphone, accessible.` }
 ];
 $("#prompts").innerHTML = PROMPTS.map(p => `
-  <details class="prompt"><summary>${p.titre}</summary><pre>${p.texte}</pre></details>`).join("");
+  <details class="prompt"><summary>${p.titre}</summary><pre class="t-en">${p.en}</pre><pre class="t-fr">${p.fr}</pre></details>`).join("");
 
 /* ---------- Démarrage ---------- */
 $("#stat-tools").textContent = OUTILS.length;
