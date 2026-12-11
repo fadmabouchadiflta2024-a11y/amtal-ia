@@ -166,10 +166,12 @@ const VERDICT = {
 let current = null; // case en cours de modification
 
 function key(pid, tool) { return pid + "|" + tool; }
+// Nom de l'outil dans la langue choisie
+function toolName(o) { return o === "Google Traduction" ? t("Google Traduction", "Google Translate") : o; }
 
 function renderResults() {
   $("#results-table").innerHTML = `
-    <thead><tr><th>${t("Proverbe", "Proverb")}</th>${OUTILS.map(o => `<th>${o}</th>`).join("")}</tr></thead>
+    <thead><tr><th>${t("Proverbe", "Proverb")}</th>${OUTILS.map(o => `<th>${toolName(o)}</th>`).join("")}</tr></thead>
     <tbody>${PROVERBES.map(p => `
       <tr>
         <td><span class="ar" lang="ar">${p.darija}</span></td>
@@ -191,7 +193,7 @@ function barsHTML() {
     PROVERBES.forEach(p => { const r = results[key(p.id, o)]; if (r && r.verdict) { c[r.verdict]++; done++; } else anyMissing = true; });
     const pc = x => done ? (100 * x / done) : 0;
     return `<div class="bar-row">
-      <b>${o}</b>
+      <b>${toolName(o)}</b>
       <div class="bar" role="img" aria-label="${o}: ${c.sens} sens, ${c.partiel} partiel, ${c.litteral} littéral">
         <span class="s" style="width:${pc(c.sens)}%"></span><span class="p" style="width:${pc(c.partiel)}%"></span><span class="l" style="width:${pc(c.litteral)}%"></span>
       </div>
@@ -215,7 +217,7 @@ function renderBars() {
 function openCell(btn) {
   const p = PROVERBES.find(x => x.id === Number(btn.dataset.pid));
   current = key(p.id, btn.dataset.tool);
-  $("#dlg-title").textContent = btn.dataset.tool;
+  $("#dlg-title").innerHTML = toolName(btn.dataset.tool);
   $("#dlg-darija").textContent = p.darija;
   $("#dlg-text").value = (results[current] && results[current].texte) || "";
   $("#cell-dialog").showModal();
