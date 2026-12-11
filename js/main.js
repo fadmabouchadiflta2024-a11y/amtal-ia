@@ -384,6 +384,107 @@ Style / contrainte : anglais d'abord avec option française, couleurs inspirées
 $("#prompts").innerHTML = PROMPTS.map(p => `
   <details class="prompt"><summary>${p.titre}</summary><pre class="t-en">${p.en}</pre><pre class="t-fr">${p.fr}</pre></details>`).join("");
 
+/* ---------- 8. Expérience 2 : darija en lettres latines ---------- */
+const VERDICT2 = {
+  sens: t("Sens ✓", "Meaning ✓"),
+  partiel: t("Partiel ~", "Partial ~"),
+  litteral: t("Littéral ✗", "Literal ✗"),
+  erreur: t("Erreur ✗✗", "Error ✗✗")
+};
+function renderExp2() {
+  const done = OUTILS.filter(o => PROVERBES.some(p => RESULTATS2[key(p.id, o)]));
+  $("#exp2-table").innerHTML = `
+    <thead><tr><th>${t("Proverbe (lettres latines)", "Proverb (Latin letters)")}</th>${OUTILS.map(o => `<th>${toolName(o)}</th>`).join("")}</tr></thead>
+    <tbody>${PROVERBES.map(p => `
+      <tr><td style="text-align:left"><i>${p.translit}</i></td>
+      ${OUTILS.map(o => {
+        const r = RESULTATS2[key(p.id, o)];
+        return r ? `<td><span class="cell-btn ${r.verdict}" title="${r.texte.replace(/"/g, "&quot;")}" style="display:inline-block">${VERDICT2[r.verdict]}</span><br><small style="color:var(--ink-soft)">${r.texte}</small></td>`
+                 : `<td><small style="color:var(--ink-soft)">${t("à tester", "to test")}</small></td>`;
+      }).join("")}</tr>`).join("")}
+    </tbody>`;
+  if (done.length === OUTILS.length) $("#exp2-note").hidden = true;
+}
+
+/* ---------- 9. Essayez vous-même ---------- */
+let tryScript = "ar";
+function buildPrompt(text, full) {
+  if (!full) return "Translate into English: " + text;
+  return `Role: You are an expert translator of Moroccan Darija.
+Context: This is a Moroccan proverb, not a literal sentence.
+Task: Give its word-for-word translation, its real meaning, and the closest English proverb.
+Format: three short lines.
+Style: simple English.
+Proverb: ${text}`;
+}
+function updateTry() {
+  const text = $("#try-text").value.trim();
+  const prompt = buildPrompt(text, $("#try-full").checked);
+  $("#try-prompt").textContent = prompt;
+  $("#try-gt").href = "https://translate.google.com/?sl=auto&tl=en&op=translate&text=" + encodeURIComponent(text);
+  $("#try-cg").href = "https://chatgpt.com/?q=" + encodeURIComponent(prompt);
+  const p = PROVERBES.find(x => x.id === Number($("#try-select").value));
+  $("#try-meaning").innerHTML = p
+    ? `<p><b>${t("Vrai sens", "Real meaning")} :</b> ${t(p.sens.fr, p.sens.en)}</p><p><b>${t("Équivalent anglais", "English equivalent")} :</b> <i>${p.equivalent.en}</i></p>`
+    : `<p>${t("Votre propre proverbe : à vous de juger la réponse !", "Your own proverb: you judge the answer!")}</p>`;
+}
+function fillTryText() {
+  const p = PROVERBES.find(x => x.id === Number($("#try-select").value));
+  if (p) $("#try-text").value = tryScript === "ar" ? p.darija : p.translit;
+  $("#try-text").dir = tryScript === "ar" && p ? "rtl" : "ltr";
+  updateTry();
+}
+$("#try-select").innerHTML = PROVERBES.map(p => `<option value="${p.id}">${p.id}. ${p.translit} — ${p.darija}</option>`).join("") +
+  `<option value="0">✏️ Your own / Le vôtre</option>`;
+$("#try-select").addEventListener("change", () => { if ($("#try-select").value === "0") { $("#try-text").value = ""; $("#try-text").dir = "auto"; updateTry(); $("#try-text").focus(); } else fillTryText(); });
+document.querySelectorAll("[data-script]").forEach(b => b.addEventListener("click", () => {
+  tryScript = b.dataset.script;
+  document.querySelectorAll("[data-script]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  fillTryText();
+}));
+$("#try-text").addEventListener("input", updateTry);
+$("#try-full").addEventListener("change", updateTry);
+$("#try-copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#try-prompt").textContent); $("#try-copy").innerHTML = t("Copié ✓", "Copied ✓"); }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($("#try-prompt")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+
+/* ---------- 10. Mini-quiz ---------- */
+const QUIZ = [
+  { q: t("Pourquoi Google Traduction échoue-t-il plus souvent avec la darija ?", "Why does Google Translate fail more often with Darija?"),
+    c: [t("Parce que la darija a peu de données en ligne", "Because Darija has little data online"), t("Parce que les proverbes sont trop longs", "Because proverbs are too long"), t("Parce que Google n'aime pas le Maroc", "Because Google does not like Morocco")],
+    a: 0, f: t("Les données sont le carburant de l'IA : moins de données, moins d'apprentissage (Section II, p. 24).", "Data is the fuel of AI: less data, less learning (Section II, p. 24).") },
+  { q: t("« Translate into English: … », sans exemple ni contexte, est un prompt…", "\"Translate into English: …\", with no example and no context, is a…"),
+    c: [t("few-shot", "few-shot prompt"), t("zero-shot", "zero-shot prompt"), t("chain-of-thought", "chain-of-thought prompt")],
+    a: 1, f: t("Zero-shot : une consigne sans exemple (Section V, p. 62).", "Zero-shot: an instruction with no example (Section V, p. 62).") },
+  { q: t("ChatGPT et Gemini sont des exemples de…", "ChatGPT and Gemini are examples of…"),
+    c: [t("systèmes à règles", "rule-based systems"), t("grands modèles de langage (IA générative)", "large language models (generative AI)"), t("moteurs de recherche", "search engines")],
+    a: 1, f: t("Ils génèrent du texte à partir de ce qu'ils ont appris sur d'énormes quantités de données (Section III).", "They generate text from what they learned on huge amounts of data (Section III).") },
+  { q: t("Une langue moins bien traitée parce qu'elle est peu présente dans les données : c'est…", "A language served less well because it is rare in the data: that is…"),
+    c: [t("un biais", "a bias"), t("une hallucination", "a hallucination"), t("un virus", "a virus")],
+    a: 0, f: t("Les données déséquilibrées créent des biais (Section IV, p. 51–53).", "Unbalanced data creates bias (Section IV, p. 51–53).") },
+  { q: t("Quelle est la meilleure pratique pour traduire un proverbe avec l'IA ?", "What is the best practice to translate a proverb with AI?"),
+    c: [t("Copier la réponse sans la lire", "Copy the answer without reading it"), t("Utiliser seulement Google Traduction", "Only use Google Translate"), t("Choisir le bon outil et faire vérifier par un locuteur natif", "Choose the right tool and have a native speaker check it")],
+    a: 2, f: t("La supervision humaine reste indispensable (Section IV).", "Human oversight is still essential (Section IV).") }
+];
+let quizScore = 0, quizDone = 0;
+function renderQuiz() {
+  $("#quiz-box").innerHTML = QUIZ.map((x, i) => `
+    <div class="qz" data-i="${i}"><div class="q">${i + 1}. ${x.q}</div>
+      <div class="ch">${x.c.map((c, j) => `<button type="button" data-j="${j}">${c}</button>`).join("")}</div>
+      <div class="fb"></div></div>`).join("") + `<div class="qz-score" id="qz-score"></div>`;
+  quizScore = 0; quizDone = 0;
+  document.querySelectorAll(".qz button").forEach(b => b.addEventListener("click", () => {
+    const box = b.closest(".qz"), x = QUIZ[Number(box.dataset.i)], j = Number(b.dataset.j);
+    if (box.dataset.done) return; box.dataset.done = "1"; quizDone++;
+    box.querySelectorAll("button").forEach(bb => { if (Number(bb.dataset.j) === x.a) bb.classList.add("good"); });
+    if (j === x.a) quizScore++; else b.classList.add("bad");
+    box.querySelector(".fb").innerHTML = (j === x.a ? "✅ " : "❌ ") + x.f;
+    if (quizDone === QUIZ.length) $("#qz-score").innerHTML = `${t("Score", "Score")} : ${quizScore} / ${QUIZ.length} <button type="button" class="btn small ghost" id="qz-again">${t("Recommencer", "Try again")}</button>`,
+      $("#qz-again").addEventListener("click", renderQuiz);
+  }));
+}
+
 /* ---------- Démarrage ---------- */
 $("#stat-tools").textContent = OUTILS.length;
 startGame();
@@ -391,3 +492,6 @@ renderCards("all");
 renderResults();
 setupMedia(document);
 showSlide(0);
+renderExp2();
+fillTryText();
+renderQuiz();

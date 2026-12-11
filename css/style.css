@@ -190,6 +190,25 @@ dialog textarea { width: 100%; min-height: 80px; font: inherit; border: 1.5px so
 .transcript p { margin: 0 0 .6rem; }
 .transcript b { color: var(--terra); }
 
+.cell.erreur { background: #3b2f2f; color: #fff; }
+.cell-btn.erreur { background: #5b3a3a; color: #fff; border: 1.5px solid #5b3a3a; }
+.try select, .try textarea { width: 100%; font: inherit; font-size: 16px; padding: .6rem .8rem; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); margin: .5rem 0 .8rem; }
+.try textarea { font-family: var(--arabic), var(--body); font-size: 1.3rem; }
+.try-script { display: flex; gap: .5rem; flex-wrap: wrap; }
+.try-check { display: flex; gap: .5rem; align-items: center; margin: .2rem 0 1rem; cursor: pointer; }
+.try pre { white-space: pre-wrap; background: var(--ink); color: #f4ead8; border-radius: 10px; padding: 1rem; font-size: .88rem; margin: .4rem 0 1rem; }
+.refs li { margin-bottom: .5rem; font-size: .95rem; }
+.quiz-box { display: grid; gap: 16px; margin-top: 1.6rem; }
+.qz { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.3rem; }
+section:nth-of-type(even) .qz { background: var(--paper); }
+.qz .q { font-weight: 600; margin-bottom: .6rem; }
+.qz .ch { display: grid; gap: .4rem; }
+.qz button { text-align: left; border: 1.5px solid var(--ink); background: transparent; border-radius: 10px; padding: .5rem .8rem; font: inherit; cursor: pointer; }
+.qz button.good { background: #dcefe2; border-color: var(--green); }
+.qz button.bad { background: #f6dcd2; border-color: var(--terra); }
+.qz .fb { margin-top: .6rem; font-size: .93rem; }
+.qz-score { font-family: var(--display); font-size: 1.4rem; font-weight: 600; }
+
 /* ---------- 9. Diaporama ---------- */
 .deck { margin-top: 2rem; background: var(--blue-deep); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); }
 .slides { position: relative; aspect-ratio: 16/9; background: var(--paper); border-radius: 14px; overflow: hidden; }

@@ -333,3 +333,23 @@ const RESULTATS = {
     "texte": "The minaret fell, so they hung the barber. Equivalent: To scapegoat someone / Someone has to be the fall guy."
   }
 };
+
+/* =========================================================
+   EXPÉRIENCE 2 — LA DARIJA EN LETTRES LATINES (« arabizi »)
+   Même consigne, mêmes outils, mais le proverbe est écrit
+   comme dans un SMS : « Ljmel ma kaychoufch 7debtou ».
+   verdict : "sens" | "partiel" | "litteral" | "erreur" | null
+   ("erreur" = contresens, mauvaise langue détectée ou pas de traduction)
+   ========================================================= */
+const RESULTATS2 = {
+  "1|Google Traduction":  { verdict: "litteral", texte: "For a camel that doesn't see a hump" },
+  "2|Google Traduction":  { verdict: "erreur",   texte: "Every beetle is not a deer" },
+  "3|Google Traduction":  { verdict: "erreur",   texte: "They didn't fill, they filled up (langue détectée : maltais)" },
+  "4|Google Traduction":  { verdict: "litteral", texte: "Whoever wants honey must endure the stings of bees." },
+  "5|Google Traduction":  { verdict: "erreur",   texte: "Entering the bathroom while leaving" },
+  "6|Google Traduction":  { verdict: "erreur",   texte: "An industrial seven, and a needy livelihood" },
+  "7|Google Traduction":  { verdict: "erreur",   texte: "For a melody organ, like a cave from a rope" },
+  "8|Google Traduction":  { verdict: "erreur",   texte: "Yedd we7da if you don't agree (langue détectée : tamazight)" },
+  "9|Google Traduction":  { verdict: "erreur",   texte: "Lfomm lmesdoud ma tdekhlou dbbana (langue détectée : anglais, pas de traduction)" },
+  "10|Google Traduction": { verdict: "erreur",   texte: "Under a silo, hang for size" }
+};
