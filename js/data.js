@@ -210,4 +210,126 @@ const PROVERBES = [
 
 const OUTILS = ["Google Traduction", "ChatGPT", "Gemini"];
 
-const RESULTATS = {};
+/* Test réalisé le 11 décembre 2026 (une nouvelle conversation pour chaque proverbe). */
+const RESULTATS = {
+  "1|Google Traduction": {
+    "verdict": "litteral",
+    "texte": "A camel does not see its own hump."
+  },
+  "2|Google Traduction": {
+    "verdict": "litteral",
+    "texte": "Every dung beetle is a gazelle in its mother's eyes."
+  },
+  "3|Google Traduction": {
+    "verdict": "partiel",
+    "texte": "As if one elephant wasn't enough, they added more elephants."
+  },
+  "4|Google Traduction": {
+    "verdict": "litteral",
+    "texte": "Whoever wants honey must endure the bee stings."
+  },
+  "5|Google Traduction": {
+    "verdict": "litteral",
+    "texte": "Entering the bathhouse is not the same as leaving it."
+  },
+  "6|Google Traduction": {
+    "verdict": "partiel",
+    "texte": "Master of many trades, yet lacking any fortune."
+  },
+  "7|Google Traduction": {
+    "verdict": "litteral",
+    "texte": "(aucune traduction : la langue a été détectée comme de l'anglais)"
+  },
+  "8|Google Traduction": {
+    "verdict": "litteral",
+    "texte": "One hand cannot clap."
+  },
+  "9|Google Traduction": {
+    "verdict": "litteral",
+    "texte": "A closed mouth lets no fly in."
+  },
+  "10|Google Traduction": {
+    "verdict": "litteral",
+    "texte": "The minaret collapsed, so they hanged the barber."
+  },
+  "1|ChatGPT": {
+    "verdict": "sens",
+    "texte": "The camel doesn't see its own hump. Meaning: people fail to recognize their own flaws while noticing others'. Similar: The pot calling the kettle black."
+  },
+  "2|ChatGPT": {
+    "verdict": "sens",
+    "texte": "Every beetle is a gazelle in its mother's eyes. Natural equivalent: Every mother thinks her child is beautiful."
+  },
+  "3|ChatGPT": {
+    "verdict": "sens",
+    "texte": "You couldn't handle one elephant, so they added a female elephant! Meaning: making a bad situation worse. Equivalent: Adding insult to injury."
+  },
+  "4|ChatGPT": {
+    "verdict": "sens",
+    "texte": "He who wants honey must endure the bee stings. Similar: No pain, no gain."
+  },
+  "5|ChatGPT": {
+    "verdict": "partiel",
+    "texte": "Getting into the bathroom isn't the same as getting out. More naturally: It's easier said than done. (« hammam » traduit par « bathroom »)"
+  },
+  "6|ChatGPT": {
+    "verdict": "sens",
+    "texte": "Seven trades, but no livelihood. Equivalent: Jack of all trades, master of none — yet still broke."
+  },
+  "7|ChatGPT": {
+    "verdict": "sens",
+    "texte": "He who has been bitten by a snake is afraid of a rope. Similar: Once bitten, twice shy."
+  },
+  "8|ChatGPT": {
+    "verdict": "sens",
+    "texte": "One hand alone cannot clap. Meaning: you can't achieve something alone; cooperation is needed."
+  },
+  "9|ChatGPT": {
+    "verdict": "sens",
+    "texte": "A closed mouth lets no fly in. More naturally: If you keep your mouth shut, no trouble will come your way."
+  },
+  "10|ChatGPT": {
+    "verdict": "sens",
+    "texte": "The minaret fell, so they blamed the barber. Meaning: an innocent person becomes the scapegoat."
+  },
+  "1|Gemini": {
+    "verdict": "sens",
+    "texte": "The camel doesn't see its own hump. Figurative: pointing out someone else's flaw while ignoring your own."
+  },
+  "2|Gemini": {
+    "verdict": "sens",
+    "texte": "Every beetle is a gazelle to its mother. Equivalents: Beauty is in the eye of the beholder / A mother's love is blind."
+  },
+  "3|Gemini": {
+    "verdict": "sens",
+    "texte": "One elephant wasn't enough for him, so they added a female elephant. Equivalents: To add insult to injury / When it rains, it pours."
+  },
+  "4|Gemini": {
+    "verdict": "sens",
+    "texte": "Whoever wants honey must endure the sting of the bees. Equivalent: No pain, no gain."
+  },
+  "5|Gemini": {
+    "verdict": "sens",
+    "texte": "Entering the hammam is not like leaving it. Equivalent: It's easier to get into something than to get out of it."
+  },
+  "6|Gemini": {
+    "verdict": "sens",
+    "texte": "Seven crafts, and livelihood is lost. Similar to: Jack of all trades, master of none. (présenté comme un proverbe « arabe »)"
+  },
+  "7|Gemini": {
+    "verdict": "sens",
+    "texte": "Once bitten, twice shy. Literal: He who has been bitten by a snake fears a rope."
+  },
+  "8|Gemini": {
+    "verdict": "sens",
+    "texte": "It takes two to clap. Literal: One hand doesn't clap. Similar to: It takes two to tango."
+  },
+  "9|Gemini": {
+    "verdict": "sens",
+    "texte": "A closed mouth, no fly enters it. Meaning: keeping quiet keeps trouble away. Similar: Silence is golden."
+  },
+  "10|Gemini": {
+    "verdict": "sens",
+    "texte": "The minaret fell, so they hung the barber. Equivalent: To scapegoat someone / Someone has to be the fall guy."
+  }
+};

@@ -328,12 +328,17 @@ Task: Draw the LITERAL scene of this proverb: "The camel doesn't see its own hum
 Format: 4:3 landscape, flat vector style, thick dark outlines, warm Moroccan colours (sand, terracotta, blue, green).
 Constraints: no text in the picture, friendly and funny, no real people.` },
   { titre: t("Son : voix des proverbes et podcast", "Audio: proverb voices and podcast"),
-    texte: `Voix 1 (darija) : voix féminine âgée, chaleureuse, lente, ton de conteuse.
-Voix 2 (anglais) : voix claire, accent neutre, vitesse normale.
-Texte : le proverbe, une pause d'une seconde, puis sa traduction mot à mot.
-Podcast : dialogue de 3 minutes entre deux voix (script complet dans le kit du projet).` },
+    texte: `Outil : synthèse vocale neuronale Piper (modèles libres).
+Voix darija : voix arabe féminine (ar_JO), débit lent.
+Voix anglaise : voix britannique féminine (en_GB), débit normal.
+Podcast : dialogue de 3 minutes entre deux voix françaises (une féminine, une masculine), écrit à partir des résultats réels du test.` },
   { titre: t("Vidéo : « Le minaret et le barbier »", "Video: \"The minaret and the barber\""),
-    texte: `Animated 2D storybook style, old Moroccan village square at sunset. The tall square minaret of the mosque slowly cracks and falls into a cloud of dust, nobody is hurt. Villagers turn around and all point at the surprised village barber holding his scissors next to his chair. Warm colours, gentle humour, no blood, no violence.` },
+    texte: `Style : livre illustré en 2D, place d'un village marocain au coucher du soleil.
+Scène 1 : le barbier coupe les cheveux au pied du vieux minaret.
+Scène 2 : le minaret s'effondre dans un nuage de poussière ; personne n'est blessé.
+Scène 3 : tout le village montre du doigt le barbier, surpris, ses ciseaux à la main.
+Scène 4 : carte finale avec le proverbe en darija, sa traduction et son sens.
+Contraintes : humour doux, pas de violence, sous-titres en français, narration de synthèse.` },
   { titre: t("Page web : ce portail", "Web page: this portal"),
     texte: `Rôle : Tu es un développeur web qui aide des étudiants débutants.
 Contexte : Projet du module « Initiation à l'IA » : un mini-portail sur la traduction des proverbes marocains par l'IA.
