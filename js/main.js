@@ -399,11 +399,11 @@ function renderExp2() {
       <tr><td style="text-align:left"><i>${p.translit}</i></td>
       ${OUTILS.map(o => {
         const r = RESULTATS2[key(p.id, o)];
-        return r ? `<td><span class="cell-btn ${r.verdict}" title="${r.texte.replace(/"/g, "&quot;")}" style="display:inline-block">${VERDICT2[r.verdict]}</span><br><small style="color:var(--ink-soft)">${r.texte}</small></td>`
+        const tx = r && (typeof r.texte === "object" ? t(r.texte.fr, r.texte.en) : r.texte);
+        return r ? `<td><span class="cell-btn ${r.verdict}" title="${(r.texte.en || r.texte).replace(/"/g, "&quot;")}" style="display:inline-block">${VERDICT2[r.verdict]}</span><br><small style="color:var(--ink-soft)">${tx}</small></td>`
                  : `<td><small style="color:var(--ink-soft)">${t("à tester", "to test")}</small></td>`;
       }).join("")}</tr>`).join("")}
     </tbody>`;
-  if (done.length === OUTILS.length) $("#exp2-note").hidden = true;
 }
 
 /* ---------- 9. Essayez vous-même ---------- */
