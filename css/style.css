@@ -184,6 +184,12 @@ dialog textarea { width: 100%; min-height: 80px; font: inherit; border: 1.5px so
 .pdf-nav { display: flex; align-items: center; gap: 1rem; color: var(--white); font-weight: 600; }
 .pdf-nav button { background: var(--white); border: 0; border-radius: 99px; width: 42px; height: 42px; font-size: 1.2rem; cursor: pointer; }
 
+.transcript { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.transcript summary { cursor: pointer; font-weight: 600; color: var(--blue); }
+.transcript div { max-height: 360px; overflow-y: auto; margin-top: .6rem; padding-right: .6rem; font-size: .93rem; }
+.transcript p { margin: 0 0 .6rem; }
+.transcript b { color: var(--terra); }
+
 /* ---------- 9. Diaporama ---------- */
 .deck { margin-top: 2rem; background: var(--blue-deep); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); }
 .slides { position: relative; aspect-ratio: 16/9; background: var(--paper); border-radius: 14px; overflow: hidden; }

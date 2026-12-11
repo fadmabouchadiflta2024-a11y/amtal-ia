@@ -283,6 +283,7 @@ function setupMedia(root) {
     const label = box.dataset.label ? decodeURIComponent(box.dataset.label) : "";
     const el = document.createElement(type);
     el.controls = true; el.preload = "metadata"; el.src = src;
+    if (type === "video") el.poster = src.replace(/minaret-barbier-(en|fr)\.mp4$/, "poster-$1.jpg");
     if (label) box.innerHTML = `<span class="lbl">${label}</span>`;
     box.appendChild(el);
     el.addEventListener("error", () => {
