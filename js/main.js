@@ -7,8 +7,10 @@
    ========================================================= */
 
 /* Petit outil : écrire un texte dans les deux langues */
-function t(fr, en) {
-  return `<span class="t-fr">${fr}</span><span class="t-en">${en}</span>`;
+function t(fr, en, ar) {
+  // arabe : texte donné, sinon dictionnaire AR (js/ar.js), sinon anglais
+  if (ar === undefined) ar = (typeof AR !== "undefined" && AR[en] !== undefined) ? AR[en] : (console.warn("AR?", en), en);
+  return `<span class="t-fr">${fr}</span><span class="t-en">${en}</span><span class="t-ar">${ar}</span>`;
 }
 function $(sel) { return document.querySelector(sel); }
 
@@ -22,6 +24,7 @@ const store = {
 function setLang(lang) {
   document.documentElement.dataset.lang = lang;
   document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setLang === lang));
   store.set("amtal-lang", lang);
   // Podcast et vidéo : on recharge la version dans la langue choisie
@@ -138,7 +141,7 @@ function renderCards(filter) {
         <p class="translit" style="margin:0">${p.translit}</p>
         <div class="row"><b>${t("Mot à mot", "Word for word")}</b>${t(p.litteral.fr, p.litteral.en)}</div>
         <div class="row"><b>${t("Vrai sens", "Real meaning")}</b>${t(p.sens.fr, p.sens.en)}</div>
-        <div class="row equiv"><b>${t("Équivalent anglais", "English equivalent")} <span class="badge ${p.correspondance}">${LABEL_CORR[p.correspondance]}</span></b><i>${p.equivalent.en}</i><br><small>${t("En français : " + p.equivalent.fr, "In French: " + p.equivalent.fr)}</small></div>
+        <div class="row equiv"><b>${t("Équivalent anglais", "English equivalent")} <span class="badge ${p.correspondance}">${LABEL_CORR[p.correspondance]}</span></b><i>${p.equivalent.en}</i><br><small>${t("En français : " + p.equivalent.fr, "In French: " + p.equivalent.fr, "بالفرنسية: " + p.equivalent.fr)}</small></div>
         <div class="audios">
           <div class="media" data-type="audio" data-src="audio/p${n}-darija.mp3" data-label="${encodeURIComponent(t("Écouter en darija", "Listen in Darija"))}"></div>
           <div class="media" data-type="audio" data-src="audio/p${n}-anglais.mp3" data-label="${encodeURIComponent(t("Écouter en anglais", "Listen in English"))}"></div>
@@ -279,7 +282,7 @@ function setupMedia(root) {
   root.querySelectorAll(".media:not([data-ready])").forEach(box => {
     box.dataset.ready = "1";
     const lang = document.documentElement.dataset.lang;
-    const type = box.dataset.type, src = box.dataset["src" + (lang === "fr" ? "Fr" : "En")] || box.dataset.src;
+    const type = box.dataset.type, src = box.dataset["src" + (lang === "fr" ? "Fr" : lang === "ar" ? "Ar" : "En")] || box.dataset.src;
     const label = box.dataset.label ? decodeURIComponent(box.dataset.label) : "";
     const el = document.createElement(type);
     el.controls = true; el.preload = "metadata"; el.src = src;
@@ -382,7 +385,7 @@ Format : fichiers séparés (index.html, style.css, main.js), code commenté.
 Style / contrainte : anglais d'abord avec option française, couleurs inspirées du zellige, lisible sur téléphone, accessible.` }
 ];
 $("#prompts").innerHTML = PROMPTS.map(p => `
-  <details class="prompt"><summary>${p.titre}</summary><pre class="t-en">${p.en}</pre><pre class="t-fr">${p.fr}</pre></details>`).join("");
+  <details class="prompt"><summary>${p.titre}</summary><pre class="t-en">${p.en}</pre><pre class="t-fr">${p.fr}</pre><pre class="t-ar" dir="ltr">${p.en}</pre></details>`).join("");
 
 /* ---------- 8. Expérience 2 : darija en lettres latines ---------- */
 const VERDICT2 = {
@@ -399,7 +402,7 @@ function renderExp2() {
       <tr><td style="text-align:left"><i>${p.translit}</i></td>
       ${OUTILS.map(o => {
         const r = RESULTATS2[key(p.id, o)];
-        const tx = r && (typeof r.texte === "object" ? t(r.texte.fr, r.texte.en) : r.texte);
+        const tx = r && (typeof r.texte === "object" ? t(r.texte.fr, r.texte.en, r.texte.en) : r.texte);
         return r ? `<td><span class="cell-btn ${r.verdict}" title="${(r.texte.en || r.texte).replace(/"/g, "&quot;")}" style="display:inline-block">${VERDICT2[r.verdict]}</span><br><small style="color:var(--ink-soft)">${tx}</small></td>`
                  : `<td><small style="color:var(--ink-soft)">${t("à tester", "to test")}</small></td>`;
       }).join("")}</tr>`).join("")}

@@ -6,6 +6,8 @@
    ========================================================= */
 
 /* ---------- 1. Polices (fichiers dans /fonts) ---------- */
+@font-face { font-family: "Noto Sans Arabic"; src: url("../fonts/noto-sans-arabic-arabic-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Noto Sans Arabic"; src: url("../fonts/noto-sans-arabic-arabic-600-normal.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
 @font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
@@ -50,7 +52,9 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 :focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
 
 /* Bilinguisme : on cache la langue non choisie */
-html[data-lang="fr"] .t-en, html[data-lang="en"] .t-fr { display: none !important; }
+html[data-lang="fr"] .t-en, html[data-lang="fr"] .t-ar,
+html[data-lang="en"] .t-fr, html[data-lang="en"] .t-ar,
+html[data-lang="ar"] .t-fr, html[data-lang="ar"] .t-en { display: none !important; }
 
 /* ---------- Barre de navigation ---------- */
 .topbar { position: sticky; top: 0; z-index: 20; background: rgba(247,240,227,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
@@ -309,3 +313,25 @@ footer a { color: var(--saffron); }
 /* ---------- Reflection ---------- */
 .reflection { max-width: 760px; margin-top: 1.2rem; background: var(--white); border-left: 5px solid var(--saffron); border-radius: var(--radius); padding: 1.4rem 1.8rem; font-size: 1.05rem; line-height: 1.7; }
 .reflection .sign { font-family: var(--display); font-style: italic; text-align: right; margin-bottom: 0; }
+
+
+/* ---------- Arabic (RTL) mode ---------- */
+html[data-lang="ar"] body { font-family: "Inter", "Noto Sans Arabic", system-ui, sans-serif; }
+html[data-lang="ar"] .t-ar { font-family: "Noto Sans Arabic", "Inter", sans-serif; line-height: 1.75; }
+html[data-lang="ar"] h1 .t-ar, html[data-lang="ar"] h2 .t-ar, html[data-lang="ar"] h3 .t-ar, html[data-lang="ar"] h4 .t-ar,
+html[data-lang="ar"] .finding > b { font-family: "Amiri", "Noto Sans Arabic", serif; font-weight: 700; line-height: 1.35; }
+html[data-lang="ar"] .kicker { letter-spacing: 0; }
+html[dir="rtl"] .question { border-left: 0; border-right: 4px solid var(--saffron); padding-left: 0; padding-right: 1rem; }
+html[dir="rtl"] .lang-switch { direction: ltr; }
+html[dir="rtl"] pre, html[dir="rtl"] code, html[dir="rtl"] .translit, html[dir="rtl"] i { unicode-bidi: isolate; }
+html[dir="rtl"] .task-list, html[dir="rtl"] .judge-list, html[dir="rtl"] ul, html[dir="rtl"] ol { padding-right: 1.3rem; padding-left: 0; }
+html[dir="rtl"] .task-list .ch button, html[dir="rtl"] .hallu-opts button, html[dir="rtl"] .qz button { text-align: right; }
+html[dir="rtl"] .hallu-opts button, html[dir="rtl"] .jx { direction: ltr; text-align: left; }
+html[dir="rtl"] .hallu-opts button small { text-align: left; }
+html[dir="rtl"] .results td:first-child, html[dir="rtl"] .results th:first-child { text-align: right; }
+html[dir="rtl"] .reflection { border-left: 0; border-right: 5px solid var(--saffron); }
+html[dir="rtl"] .reflection .sign { text-align: left; }
+html[data-lang="ar"] .lang-switch button[lang="ar"] { font-family: "Noto Sans Arabic", sans-serif; }
+@media (max-width: 760px) { html[dir="rtl"] .lang-switch { margin-left: 0; margin-right: auto; } }
+html[dir="rtl"] td small, html[dir="rtl"] .cell-dialog p, html[dir="rtl"] .answer-text { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+bdi { unicode-bidi: isolate; }

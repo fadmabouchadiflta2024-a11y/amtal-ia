@@ -92,7 +92,7 @@ function renderTask(box) {
     const items = [...box.querySelectorAll(".task-list > li")];
     const answered = items.filter(li => li.querySelector('[aria-pressed="true"]')).length;
     const msg = box.querySelector(".task-msg");
-    if (answered < items.length) { msg.innerHTML = t(`Répondez d'abord à toutes les questions (${answered}/${items.length}).`, `Answer all the questions first (${answered}/${items.length}).`); return; }
+    if (answered < items.length) { msg.innerHTML = t(`Répondez d'abord à toutes les questions (${answered}/${items.length}).`, `Answer all the questions first (${answered}/${items.length}).`, `أجب أولًا عن كل الأسئلة (${answered}/${items.length}).`); return; }
     let score = 0;
     items.forEach(li => {
       const x = T.q[Number(li.dataset.i)], chosen = li.querySelector('[aria-pressed="true"]'), j = Number(chosen.dataset.j);
@@ -114,7 +114,7 @@ const LISTEN_TRANSCRIPT = {
 function renderListenTranscript() {
   const d = $("#listen-transcript"); if (!d) return;
   d.innerHTML = `<summary>${t("Lire la transcription (après avoir répondu !)", "Read the transcript (after answering!)")}</summary>
-    <div class="t-en">${LISTEN_TRANSCRIPT.en}</div><div class="t-fr">${LISTEN_TRANSCRIPT.fr}</div>`;
+    <div class="t-en">${LISTEN_TRANSCRIPT.en}</div><div class="t-fr">${LISTEN_TRANSCRIPT.fr}</div><div class="t-ar">${LISTEN_AR}</div>`;
 }
 
 /* ---------- 3. Repérez l'hallucination (vraies réponses du test, 11/12/2026) ---------- */
@@ -193,7 +193,7 @@ function renderJudge() {
     if (box.dataset.checked) { delete box.dataset.checked; return renderJudge(); }
     const items = [...box.querySelectorAll(".judge-list > li")];
     const done = items.filter(li => li.querySelector('[aria-pressed="true"]')).length;
-    if (done < items.length) { $("#judge-msg").innerHTML = t(`Notez d'abord toutes les réponses (${done}/${items.length}).`, `Rate all the answers first (${done}/${items.length}).`); return; }
+    if (done < items.length) { $("#judge-msg").innerHTML = t(`Notez d'abord toutes les réponses (${done}/${items.length}).`, `Rate all the answers first (${done}/${items.length}).`, `قيِّم أولًا كل الأجوبة (${done}/${items.length}).`); return; }
     let agree = 0;
     items.forEach(li => {
       const x = JUDGE[Number(li.dataset.i)], k = li.querySelector('[aria-pressed="true"]').dataset.k;
