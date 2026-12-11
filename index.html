@@ -6,6 +6,17 @@
 <title>Moroccan proverbs travel to English — AI mini-portal</title>
 <meta name="claude:search" content="A bilingual French and English academic mini-portal about Moroccan Darija proverbs and how AI translates them. Visitors play a guessing game with funny literal illustrations, browse ten proverb cards with meanings and English equivalents, record translation test results in a table with bar charts, page through slides and a small dictionary. Zellige-inspired colours, warm paper background.">
 <meta name="description" content="Academic mini-portal: does AI translate the meaning of Moroccan proverbs, or only the words? English with a French option.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<meta name="theme-color" content="#1d335c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moroccan proverbs travel to English">
+<meta property="og:description" content="Does AI translate the meaning of Moroccan proverbs, or only the words? A game, real test results, a podcast, videos and classroom activities.">
+<meta property="og:url" content="https://fadmabouchadiflta2024-a11y.github.io/amtal-ia/">
+<meta property="og:image" content="https://fadmabouchadiflta2024-a11y.github.io/amtal-ia/images/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -21,12 +32,14 @@
       <a href="#resultats"><span class="t-fr">Résultats</span><span class="t-en">Results</span></a>
       <a href="#experience2"><span class="t-fr">Expérience 2</span><span class="t-en">Experiment 2</span></a>
       <a href="#essayer"><span class="t-fr">Essayez</span><span class="t-en">Try it</span></a>
-      <a href="#medias"><span class="t-fr">Podcast &amp; vidéo</span><span class="t-en">Podcast &amp; video</span></a>
+      <a href="#juge"><span class="t-fr">À vous de juger</span><span class="t-en">Be the judge</span></a>
+      <a href="#medias"><span class="t-fr">Écouter &amp; regarder</span><span class="t-en">Listen &amp; watch</span></a>
       <a href="#presentation"><span class="t-fr">Présentation</span><span class="t-en">Slides</span></a>
       <a href="#dictionnaire"><span class="t-fr">Dictionnaire</span><span class="t-en">Dictionary</span></a>
       <a href="#enseignants"><span class="t-fr">Enseignants</span><span class="t-en">Teachers</span></a>
       <a href="#quiz">Quiz</a>
       <a href="#methode"><span class="t-fr">Méthode</span><span class="t-en">Method</span></a>
+      <a href="#reflexion"><span class="t-fr">Ce que j'ai appris</span><span class="t-en">What I learned</span></a>
       <a href="#equipe"><span class="t-fr">Auteure</span><span class="t-en">Author</span></a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Langue / Language">
@@ -74,6 +87,18 @@
 </section>
 
 <!-- ===================== 2. LE PROJET (TEXTE) ===================== -->
+<section id="essentiel" class="findings-band">
+  <div class="wrap">
+    <span class="kicker"><span class="t-fr">L'essentiel en 30 secondes</span><span class="t-en">Key findings in 30 seconds</span></span>
+    <div class="findings">
+      <div class="finding"><b>0/10</b><p><span class="t-fr"><b>Google Traduction</b> n'a trouvé le sens d'aucun proverbe : il traduit les mots, pas la culture.</span><span class="t-en"><b>Google Translate</b> found the meaning of no proverb at all: it translates words, not culture.</span></p></div>
+      <div class="finding"><b>9 → 4</b><p><span class="t-fr"><b>ChatGPT</b> trouve le sens 9 fois sur 10 en lettres arabes, mais seulement 4 fois quand la darija est écrite comme dans un SMS.</span><span class="t-en"><b>ChatGPT</b> finds the meaning 9 times out of 10 in Arabic script, but only 4 times when Darija is written like a text message.</span></p></div>
+      <div class="finding"><b>1</b><p><span class="t-fr"><b>Hallucination</b> : Gemini a inventé un sens avec assurance. Un meilleur prompt (rôle + contexte) corrige souvent les erreurs.</span><span class="t-en"><b>Hallucination</b>: Gemini confidently invented a meaning. A better prompt (role + context) often fixes the errors.</span></p></div>
+    </div>
+    <p class="findings-lesson"><span class="t-fr">Moins de données = plus d'erreurs. La machine traduit les mots ; l'humain traduit la culture.</span><span class="t-en">Less data = more errors. Machines translate words; humans translate culture.</span> <a href="#resultats"><span class="t-fr">Voir les résultats →</span><span class="t-en">See the results →</span></a></p>
+  </div>
+</section>
+
 <section id="projet">
   <div class="wrap">
     <span class="kicker"><span class="t-fr">Texte · question de recherche</span><span class="t-en">Text · research question</span></span>
@@ -151,7 +176,8 @@
       </div>
       <div class="panel" style="border-left:5px solid var(--terra)">
         <h3><span class="t-fr">Mon hypothèse était-elle juste ?</span><span class="t-en">Was my hypothesis right?</span></h3>
-        <p><span class="t-fr"><b>En partie.</b> Pour un outil de traduction classique, oui : la darija reste un piège. Mais les grands modèles de langage (IA générative) ont appris sur d'énormes quantités de textes où ces proverbes célèbres sont expliqués : ils trouvent le sens. Le <b>type d'outil</b> compte donc autant que la langue.</span><span class="t-en"><b>Partly.</b> For a classic translation tool, yes: Darija is still a trap. But large language models (generative AI) learned from huge amounts of text where these famous proverbs are explained, so they find the meaning. The <b>type of tool</b> matters as much as the language.</span></p>
+        <p><span class="t-fr"><b>En partie.</b> Pour un outil de traduction classique, oui : la darija reste un piège. Mais les grands modèles de langage (IA générative) ont appris sur d'énormes quantités de textes où ces proverbes célèbres sont expliqués : ils trouvent le sens. Le <b>type d'outil</b> compte donc autant que la langue. Et quand la darija est écrite en lettres latines, tous les outils font pire, et Gemini invente même un sens (<a href="#experience2">expérience 2</a>) : l'hypothèse se vérifie davantage pour la darija écrite comme dans un SMS.</span><span class="t-en"><b>Partly.</b> For a classic translation tool, yes: Darija is still a trap. But large language models (generative AI) learned from huge amounts of text where these famous proverbs are explained, so they find the meaning. The <b>type of tool</b> matters as much as the language.</span></p>
+        <p><span class="t-en">And when Darija is written in Latin letters, every tool gets worse, and Gemini even invents a meaning (<a href="#experience2">Experiment 2</a>). So the hypothesis is truer for informal, written-like-texting Darija.</span></p>
         <p style="font-size:.9rem;color:var(--ink-soft)"><span class="t-fr">Test réalisé le 11 décembre 2026, une nouvelle conversation par proverbe. Survolez une case pour lire la réponse obtenue.</span><span class="t-en">Test carried out on 11 December 2026, one new conversation per proverb. Hover over a cell to read the answer obtained.</span></p>
       </div>
     </div>
@@ -248,6 +274,26 @@
 </dialog>
 
 <!-- ===================== 6. PODCAST ET VIDÉO ===================== -->
+<section id="juge">
+  <div class="wrap">
+    <span class="kicker"><span class="t-fr">Esprit critique · deux activités</span><span class="t-en">Critical thinking · two activities</span></span>
+    <h2><span class="t-fr">À vous de juger</span><span class="t-en">Be the judge</span></h2>
+    <p class="lead"><span class="t-fr">Une IA peut se tromper en ayant l'air sûre d'elle. Entraînez votre œil avec de vraies réponses obtenues pendant le test.</span><span class="t-en">An AI can be wrong and still sound sure of itself. Train your eye with real answers from the test.</span></p>
+    <div class="two-col judge-cols">
+      <div class="panel">
+        <h3><span class="t-fr">1. Repérez l'hallucination</span><span class="t-en">1. Spot the hallucination</span></h3>
+        <p style="font-size:.95rem"><span class="t-fr">Trois réponses d'IA pour le même proverbe. <b>Une seule est inventée</b> : elle a l'air correcte, mais le sens est faux. Laquelle ?</span><span class="t-en">Three AI answers for the same proverb. <b>Only one is invented</b>: it sounds right, but the meaning is false. Which one?</span></p>
+        <div id="hallu-box"></div>
+      </div>
+      <div class="panel">
+        <h3><span class="t-fr">2. Notez comme un correcteur</span><span class="t-en">2. Grade like an examiner</span></h3>
+        <p style="font-size:.95rem"><span class="t-fr">Classez chaque réponse, puis comparez avec la note de l'auteure. Si vous n'êtes pas d'accord, c'est normal : c'est pour cela qu'une vraie étude a besoin de plusieurs correcteurs.</span><span class="t-en">Rate each answer, then compare with the author's rating. If you disagree, that's normal: it is why a real study needs several raters.</span></p>
+        <div id="judge-box"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="medias">
   <div class="wrap">
     <span class="kicker"><span class="t-fr">Son · vidéo</span><span class="t-en">Audio · video</span></span>
@@ -298,11 +344,13 @@
 <p><b>Salma :</b> Merci Karim ! Et vous, testez vos connaissances avec le jeu « Devinez le proverbe », sur le portail. Bslama !</p>
           </div>
         </details>
+        <div class="task" data-task="podcast"></div>
       </div>
       <div class="panel">
         <h3><span class="t-fr">Vidéo 1 : « Le minaret et le barbier »</span><span class="t-en">Video 1: "The minaret and the barber"</span></h3>
         <p><span class="t-fr">Une courte histoire animée qui raconte le proverbe <span class="ar" lang="ar">طاحت الصومعة علّقو الحجّام</span> (≈ 40 s). Version française.</span><span class="t-en">A short animated story telling the proverb <span class="ar" lang="ar">طاحت الصومعة علّقو الحجّام</span> (≈ 40 s). English version; French version with the FR button.</span></p>
         <div class="media" data-type="video" data-src-en="video/minaret-barbier-en.mp4" data-src-fr="video/minaret-barbier-fr.mp4"></div>
+        <div class="task" data-task="video1"></div>
       </div>
     </div>
     <div class="panel" style="margin-top:28px">
@@ -315,6 +363,15 @@
         </div>
         <div class="media" data-type="video" data-src-en="video/quiz-show-en.mp4" data-src-fr="video/quiz-show-fr.mp4"></div>
       </div>
+      <div class="task" data-task="video2"></div>
+    </div>
+    <div class="panel" style="margin-top:28px" id="ecoute">
+      <span class="kicker"><span class="t-fr">Compréhension orale · nouveau</span><span class="t-en">Listening passage · new</span></span>
+      <h3><span class="t-fr">« La première semaine d'Emma à Marrakech »</span><span class="t-en">"Emma's first week in Marrakech"</span></h3>
+      <p><span class="t-fr">Emma, une professeure britannique, raconte sa première semaine au Maroc à son collègue Youssef. Quatre proverbes marocains arrivent naturellement dans la conversation (≈ 2 min 30). <b>Écoutez d'abord, répondez aux questions, puis vérifiez.</b> La transcription est en bas.</span><span class="t-en">Emma, a British teacher, tells her colleague Youssef about her first week in Morocco. Four Moroccan proverbs come up naturally in the conversation (≈ 2 min 20). <b>Listen first, answer the questions, then check.</b> The transcript is at the bottom.</span></p>
+      <div class="media" data-type="audio" data-src-en="audio/listening-en.mp3" data-src-fr="audio/listening-fr.mp3"></div>
+      <div class="task" data-task="listening"></div>
+      <details class="transcript" id="listen-transcript"></details>
     </div>
   </div>
 </section>
@@ -455,7 +512,7 @@
         <tr><td><span class="t-fr">Textes et traductions</span><span class="t-en">Texts and translations</span></td><td><span class="t-fr">Assistant conversationnel (Claude)</span><span class="t-en">Chatbot (Claude)</span></td><td><span class="t-fr">Sens vérifié par des locuteurs natifs</span><span class="t-en">Meaning checked by native speakers</span></td></tr>
         <tr><td><span class="t-fr">Test de traduction</span><span class="t-en">Translation test</span></td><td><span class="t-fr">Google Traduction</span><span class="t-en">Google Translate</span>, ChatGPT, Gemini</td><td><span class="t-fr">Chaque réponse classée à la main : sens, partiel ou littéral</span><span class="t-en">Each answer rated by hand: meaning, partial or literal</span></td></tr>
         <tr><td><span class="t-fr">Illustrations</span><span class="t-en">Illustrations</span></td><td><span class="t-fr">IA générant des dessins vectoriels</span><span class="t-en">AI generating vector drawings</span></td><td><span class="t-fr">Fidélité au sens littéral</span><span class="t-en">Faithful to the literal meaning</span></td></tr>
-        <tr><td><span class="t-fr">Voix et podcast</span><span class="t-en">Voices and podcast</span></td><td><span class="t-fr">Synthèse vocale neuronale (modèles libres Piper : voix arabe, française et anglaise)</span><span class="t-en">Neural text-to-speech (open Piper models: Arabic, French and English voices)</span></td><td><span class="t-fr">La voix arabe lit la darija avec un accent d'arabe standard : une autre limite de l'IA !</span><span class="t-en">The Arabic voice reads Darija with a Standard Arabic accent: another AI limit!</span></td></tr>
+        <tr><td><span class="t-fr">Voix, podcast et écoute</span><span class="t-en">Voices, podcast and listening passage</span></td><td><span class="t-fr">Synthèse vocale neuronale (modèles libres Piper : voix arabe, française et anglaise)</span><span class="t-en">Neural text-to-speech (open Piper models: Arabic, French and English voices)</span></td><td><span class="t-fr">La voix arabe lit la darija avec un accent d'arabe standard : une autre limite de l'IA ! La darija écrite avec des chiffres (« we7da ») a dû être réécrite pour que la voix ne lise pas « seven ».</span><span class="t-en">The Arabic voice reads Darija with a Standard Arabic accent: another AI limit! Darija written with numbers ("we7da") had to be respelled so the English voice would not read "seven".</span></td></tr>
         <tr><td><span class="t-fr">Vidéo</span><span class="t-en">Video</span></td><td><span class="t-fr">Deux vidéos créées avec l'IA : une histoire illustrée et un jeu télévisé animé (illustrations et animation générées, narration de synthèse, montage automatique)</span><span class="t-en">Two videos made with AI: an illustrated story and an animated TV quiz show (generated pictures and animation, synthetic narration, automatic editing)</span></td><td><span class="t-fr">Respect de l'histoire et de la culture</span><span class="t-en">Faithful to the story and culture</span></td></tr>
         <tr><td><span class="t-fr">Présentation et PDF</span><span class="t-en">Slides and PDF</span></td><td><span class="t-fr">Assistant conversationnel</span><span class="t-en">Chatbot</span></td><td><span class="t-fr">Relecture complète</span><span class="t-en">Full proofreading</span></td></tr>
         <tr><td><span class="t-fr">Page web</span><span class="t-en">Web page</span></td><td><span class="t-fr">Assistant conversationnel (code HTML, CSS, JavaScript)</span><span class="t-en">Chatbot (HTML, CSS, JavaScript code)</span></td><td><span class="t-fr">Test sur ordinateur et téléphone</span><span class="t-en">Tested on computer and phone</span></td></tr>
@@ -496,6 +553,31 @@
 </section>
 
 <!-- ===================== 10. ÉQUIPE ===================== -->
+<section id="reflexion">
+  <div class="wrap">
+    <span class="kicker"><span class="t-fr">Réflexion personnelle</span><span class="t-en">Personal reflection</span></span>
+    <h2><span class="t-fr">Ce que j'ai appris</span><span class="t-en">What I learned</span></h2>
+    <div class="reflection">
+      <div class="t-en">
+<p>When I started this project, I was sure that AI would fail with Darija. I was only partly right, and that was my first surprise. Google Translate gave me word-for-word translations, but ChatGPT and Gemini found the real meaning of almost every proverb. They do not understand Darija the way a Moroccan does: they have simply seen these famous proverbs explained in huge amounts of text. For me, this made one idea from the course very concrete: <b>data is the fuel of AI</b>.</p>
+<p>Then I wrote the same proverbs in Latin letters, the way we text, and everything got worse. The moment I will remember is Gemini inventing a meaning for "the minaret fell, hang the barber", calmly and with total confidence. <b>An AI can be wrong and sound completely right.</b> That is the lesson I most want to pass on to my students.</p>
+<p>I also learned that the way we ask matters. When I gave ChatGPT a role and some context, it corrected its own mistakes. Prompting is a skill, not a trick, and it can be taught.</p>
+<p>As an English teacher, I will keep using AI in class, but differently: not as an answer machine, but as something to question. Comparing an AI translation with the real meaning of a proverb is a rich lesson about language, culture and critical thinking at the same time.</p>
+<p>The most challenging part for me was the technical side: understanding how a web page is built, published on GitHub and made bilingual. I am proud of the result, and happy that it carries a small piece of Moroccan culture into English.</p>
+<p class="sign">Fadma BOUCHADI</p>
+      </div>
+      <div class="t-fr">
+<p>Quand j'ai commencé ce projet, j'étais sûre que l'IA échouerait avec la darija. Je n'avais raison qu'en partie, et ce fut ma première surprise. Google Traduction m'a donné des traductions mot à mot, mais ChatGPT et Gemini ont trouvé le vrai sens de presque tous les proverbes. Ils ne comprennent pas la darija comme un Marocain : ils ont simplement vu ces proverbes célèbres expliqués dans d'énormes quantités de textes. Pour moi, cela a rendu très concrète une idée du cours : <b>les données sont le carburant de l'IA</b>.</p>
+<p>Ensuite, j'ai écrit les mêmes proverbes en lettres latines, comme dans nos SMS, et tout est devenu pire. Le moment dont je me souviendrai, c'est Gemini qui invente un sens pour « le minaret est tombé, pendez le barbier », calmement et avec une totale assurance. <b>Une IA peut se tromper tout en ayant l'air d'avoir parfaitement raison.</b> C'est la leçon que je veux le plus transmettre à mes élèves.</p>
+<p>J'ai aussi appris que la manière de demander compte. Quand j'ai donné à ChatGPT un rôle et un contexte, il a corrigé ses propres erreurs. Écrire un prompt est une compétence, pas une astuce, et cela s'enseigne.</p>
+<p>En tant que professeure d'anglais, je continuerai à utiliser l'IA en classe, mais autrement : non pas comme une machine à réponses, mais comme quelque chose à questionner. Comparer une traduction de l'IA avec le vrai sens d'un proverbe, c'est à la fois une leçon de langue, de culture et d'esprit critique.</p>
+<p>Le plus difficile pour moi a été le côté technique : comprendre comment une page web se construit, se publie sur GitHub et devient bilingue. Je suis fière du résultat, et heureuse qu'il emporte un petit morceau de culture marocaine vers l'anglais.</p>
+<p class="sign">Fadma BOUCHADI</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="equipe">
   <div class="wrap">
     <span class="kicker"><span class="t-fr">Auteure</span><span class="t-en">Author</span></span>
@@ -520,5 +602,6 @@
 
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
+<script src="js/activities.js"></script>
 </body>
 </html>

@@ -264,3 +264,48 @@ footer a { color: var(--saffron); }
   .lang-switch { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- Key findings band ---------- */
+.findings-band { padding-top: 1rem; padding-bottom: 2.4rem; }
+.findings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: .8rem; }
+.finding { background: var(--blue-deep); color: var(--white); border-radius: var(--radius); padding: 1.1rem 1.3rem; }
+.finding > b { font-family: var(--display); font-size: 2.1rem; color: var(--saffron); display: block; line-height: 1.1; }
+.finding p { margin: .4rem 0 0; font-size: .95rem; }
+.finding p b { color: var(--white); }
+.findings-lesson { margin-top: 1rem; font-weight: 600; }
+.findings-lesson a { color: var(--terra); margin-left: .4rem; }
+@media (max-width: 760px) { .findings { grid-template-columns: 1fr; } }
+
+/* ---------- Comprehension tasks ---------- */
+.task { margin-top: 1.2rem; border-top: 2px dashed var(--line); padding-top: 1rem; }
+.task h4 { margin: 0 0 .3rem; font-family: var(--display); color: var(--blue); font-size: 1.15rem; }
+.task-hint { font-size: .88rem; color: var(--ink-soft); margin: 0 0 .7rem; }
+.task-list { padding-left: 1.3rem; margin: 0; display: grid; gap: .9rem; }
+.task-list .q, .judge-list .q { font-weight: 600; margin-bottom: .35rem; }
+.task-list .ch, .judge-list .ch { display: flex; flex-wrap: wrap; gap: .4rem; }
+.task-list .ch button { text-align: left; border: 1.5px solid var(--line); background: var(--white); border-radius: 10px; padding: .4rem .7rem; font: inherit; font-size: .92rem; cursor: pointer; }
+.task-list .ch button[aria-pressed="true"] { border-color: var(--blue); background: #e4ebf6; font-weight: 600; }
+.task-list .ch button.good, .hallu-opts button.good { background: #dcefe2; border-color: var(--green); }
+.task-list .ch button.bad, .hallu-opts button.bad { background: #f6dcd2; border-color: var(--terra); }
+.task .fb, #judge-box .fb, #hallu-box .fb { font-size: .9rem; margin-top: .35rem; color: var(--ink-soft); }
+.task-bar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+.task-msg { font-size: .95rem; }
+
+/* ---------- Be the judge ---------- */
+.judge-cols { align-items: start; }
+.hallu-top { display: flex; justify-content: space-between; font-size: .85rem; color: var(--ink-soft); }
+.hallu-p { font-size: 1.2rem; margin: .4rem 0 .8rem; }
+.hallu-opts { display: grid; gap: .5rem; }
+.hallu-opts button { text-align: left; border: 1.5px solid var(--line); background: var(--white); border-radius: 12px; padding: .6rem .8rem; font: inherit; font-size: .93rem; cursor: pointer; }
+.hallu-opts button:hover { border-color: var(--blue); }
+.hallu-opts small, .judge-list .jx small { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+.judge-list { padding-left: 1.3rem; margin: 0; display: grid; gap: 1rem; }
+.judge-list .jp { font-size: 1.05rem; }
+.judge-list .jp .ar { font-size: 1.3rem; }
+.judge-list .jx { font-size: .92rem; margin: .2rem 0 .4rem; }
+.judge-list .ch button { cursor: pointer; font: inherit; font-size: .8rem; opacity: .55; }
+.judge-list .ch button[aria-pressed="true"] { opacity: 1; outline: 2px solid var(--ink); outline-offset: 1px; }
+
+/* ---------- Reflection ---------- */
+.reflection { max-width: 760px; margin-top: 1.2rem; background: var(--white); border-left: 5px solid var(--saffron); border-radius: var(--radius); padding: 1.4rem 1.8rem; font-size: 1.05rem; line-height: 1.7; }
+.reflection .sign { font-family: var(--display); font-style: italic; text-align: right; margin-bottom: 0; }
